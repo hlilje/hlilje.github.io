@@ -36,7 +36,7 @@ Git ignores `css/app.css` and `js/app.min.js`. Commit changes to the source file
 
 ## Dependencies
 
-- Bundler locks the [GitHub Pages stack](https://pages.github.com/versions/) for [local testing](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll). Review the Pages release before updating the Gemfile pin. Commit both lockfiles when their dependencies change.
+- Local previews and GitHub Actions use standalone [Jekyll 4.4](https://jekyllrb.com/docs/continuous-integration/github-actions/) through Bundler. GitHub Pages serves the generated site. Commit `Gemfile.lock` and `package-lock.json` when their dependencies change.
 - `_scripts/styles.mjs` uses Dart Sass and PostCSS with Autoprefixer. Browser targets live in `package.json`. Foundation 6.6.3 still uses legacy Sass imports and emits a warning about `color-adjust` in its print styles. Motion UI 2.0.3 is deprecated and retained for visual compatibility.
 - `_scripts/build.mjs` uses esbuild to bundle [the JavaScript entry point](_scripts/app.js), jQuery, What Input and Foundation into `js/app.min.js`. The [scripts include](_includes/scripts.html) loads this file from the site. Update browser dependencies through npm and check the responsive menu after upgrades.
 

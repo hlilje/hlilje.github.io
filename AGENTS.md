@@ -12,7 +12,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 ## Local build and preview
 
 - Work from the repository root with Ruby 3.3, Bundler, Node.js 24 LTS and npm. See [README.md](README.md) for setup. Clear any external `BUNDLE_GEMFILE` override. Use separate Windows and WSL installs.
-- Run `bundle install` for the pinned GitHub Pages stack and `npm ci` for frontend dependencies. Keep Gemfile.lock and package-lock.json in sync with dependency changes. Check the [Pages dependency table](https://pages.github.com/versions/) before changing the Pages pin.
+- Run `bundle install` for standalone Jekyll 4.4 and `npm ci` for frontend dependencies. Keep Gemfile.lock and package-lock.json in sync with dependency changes.
 - On a fresh checkout, run `npm run build` before the first preview. Run `bundle exec jekyll serve --livereload` and open [localhost:4000](http://localhost:4000/). Restart after editing `_config.yml`.
 - For style changes, run `npm run build` and verify the rendered styles. Use `npm start` in a second terminal to watch Sass and JavaScript files. Dart Sass loads Foundation and Motion UI from node_modules. Preserve the shared import order and browser targets. Foundation's print styles trigger a known Autoprefixer warning about `color-adjust`.
 - For a production check, run `npm run build` followed by `JEKYLL_ENV=production bundle exec jekyll build` in a POSIX shell. Inspect `_site/` and keep it out of commits.
@@ -24,7 +24,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 
 ## References
 
-- [GitHub Pages local Jekyll testing](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll)
+- [Jekyll with GitHub Actions](https://jekyllrb.com/docs/continuous-integration/github-actions/)
 - [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [Jekyll documentation](https://jekyllrb.com/docs/)
 - [Foundation 6.6.3 source](https://github.com/foundation/foundation-sites/tree/v6.6.3)

@@ -1,4 +1,5 @@
 source "https://rubygems.org"
 
-gem "github-pages", "232", group: :jekyll_plugins
+gem "jekyll", "~> 4.4.1"
+gem "bigdecimal" # Liquid uses this separately packaged library on Ruby 3.4+.
 gem "webrick"
