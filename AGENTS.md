@@ -20,7 +20,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 ## Check the result and publish
 
 - Preview the home, About, and 404 pages. For layout or script changes, check narrow and wide viewports, exercise the responsive navigation, and look for missing assets or script errors in the browser developer tools.
-- For branch-based publishing, GitHub Pages builds the Jekyll source from its configured branch and folder using the checked-in CSS. The built-in Pages build skips the npm build. Confirm the active source in **Settings > Pages** and check the Pages deployment after merging. There is no custom Pages workflow in this checkout. A [custom Pages workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) could install the asset dependencies, run `npm ci` and `npm run build` before Jekyll, and deploy the resulting `_site/` artifact.
+- Check `.github/workflows/pages.yml` when changing build commands. Pull requests targeting `master` build and validate the site. Only pushes and manual runs on `master` can deploy. Confirm the publishing source in **Settings > Pages** and verify deployment before removing tracked CSS. Branch-based publishing skips npm.
 
 ## References
 

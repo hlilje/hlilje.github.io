@@ -30,7 +30,9 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 Inspect `_site/` and check the home, About and 404 pages on mobile and desktop. Keep `_site/` out of Git.
 
-Branch-based GitHub Pages builds skip npm. **Commit the regenerated `css/app.css` with style changes** until a [custom GitHub Actions workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) builds the stylesheet before Jekyll and deploys `_site/`.
+[The Pages workflow](.github/workflows/pages.yml) builds and checks pull requests targeting `master`. Pushes and manual runs on `master` also upload and deploy `_site/` when GitHub Pages is configured for GitHub Actions. Only the deploy job has Pages write access.
+
+**Keep committing the regenerated `css/app.css` with style changes** until the first Actions deployment is verified. Branch-based publishing skips npm.
 
 ## Dependencies
 
