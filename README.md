@@ -15,7 +15,7 @@ npm run build
 bundle exec jekyll serve --livereload
 ```
 
-Open [localhost:4000](http://localhost:4000/). Jekyll rebuilds pages as you edit them. Restart the server after changing `_config.yml`. For content-only changes, the committed stylesheet lets you skip the npm commands.
+Open [localhost:4000](http://localhost:4000/). Jekyll rebuilds pages as you edit them. Restart the server after changing `_config.yml`. On subsequent visits, you can skip the npm commands if the generated stylesheet is present and up to date.
 
 For Sass development, run `npm start` in a second terminal. It compiles `scss/app.scss` and watches the `scss/` directory. Jekyll serves the resulting `css/app.css` and handles live reload.
 
@@ -30,9 +30,9 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 Inspect `_site/` and check the home, About and 404 pages on mobile and desktop. Keep `_site/` out of Git.
 
-[The Pages workflow](.github/workflows/pages.yml) builds and checks pull requests targeting `master`. Pushes and manual runs on `master` also upload and deploy `_site/` when GitHub Pages is configured for GitHub Actions. Only the deploy job has Pages write access.
+[The Pages workflow](.github/workflows/pages.yml) builds and checks pull requests targeting `master`. Pushes and manual runs on `master` also upload and deploy `_site/` to GitHub Pages. Only the deploy job has Pages write access.
 
-**Keep committing the regenerated `css/app.css` with style changes** until the first Actions deployment is verified. Branch-based publishing skips npm.
+Git ignores `css/app.css`. Commit Sass changes and the workflow will regenerate the stylesheet before Jekyll builds the site.
 
 ## Dependencies
 

@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import autoprefixer from 'autoprefixer';
 import postcss from 'postcss';
 import * as sass from 'sass';
@@ -15,5 +15,6 @@ const { css } = sass.compile(from, {
 
 const result = await postcss([autoprefixer()]).process(css, { from, to });
 for (const warning of result.warnings()) console.warn(warning.toString());
+await mkdir('css', { recursive: true });
 await writeFile(to, result.css + '\n');
 console.log(`Built ${to}`);
