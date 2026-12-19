@@ -1,5 +1,9 @@
 ---
-title: "About"
+layout: page
+permalink: /about
+description: "Information about me and this website"
+title: About
+last_modified_at: "2024-10-13"
 ---
 
 ## {{ page.title }}
@@ -14,7 +18,7 @@ title: "About"
 Hi, I'm Hampus Liljekvist, game developer and amateur music producer interested in creating
 compelling virtual experiences (read: video games). By trade a Game Programmer at [Embark Studios](https://www.embark-studios.com/)
 in Stockholm, Sweden, with a Master's degree in Computer Science and Engineering from
-[KTH Royal Institute of Technology]({{ site.data.links['kth_homepage'][1] }}).
+[KTH Royal Institute of Technology]({{ site.data.links.kth_homepage.url }}).
 
 ### Work
 
@@ -52,11 +56,11 @@ an Excel tool for aiding with the analysis of the energy market at [Fortum](http
 in 2013.
 
 For a full list of work and work-related projects, check out my
-[LinkedIn profile]({{ site.data.links['linkedin'][1] }}).
+[LinkedIn profile]({{ site.data.links.linkedin.url }}).
 
 ### Contact
 
-Do feel free to reach out, for instance on [Twitter]({{ site.data.links['twitter'][1] }})
-or [LinkedIn]({{ site.data.links['linkedin'][1] }}).
+Do feel free to reach out, for instance on [Twitter]({{ site.data.links.twitter.url }})
+or [LinkedIn]({{ site.data.links.linkedin.url }}).
 
-<small>[Last updated <time datetime="{{ site.time | date: "%F" }}">{{ site.time | date: "%F" }}</time>]({{ site.data.links['github'][1] | xml_escape }}/hlilje.github.io)</small>
+<small>[Last updated <time datetime="{{ page.last_modified_at }}">{{ page.last_modified_at }}</time>]({{ site.data.links.github.url | xml_escape }}/hlilje.github.io)</small>

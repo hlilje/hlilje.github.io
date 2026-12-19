@@ -2,6 +2,10 @@
 
 [hlilje.com](https://hlilje.com) is a GitHub Pages site built with Jekyll, Foundation for Sites 6.6.3 and Motion UI 2.0.3.
 
+## Editing pages
+
+Edit `index.html`, `about.md` and `404.md` directly. The frontpage and page layouts share `_layouts/default.html`. Set `last_modified_at` in `about.md` when you revise the biography. The sidebar, footer and biography use named links from `_data/links.yml`.
+
 ## Local setup
 
 Use Ruby 3.3 with Bundler and native build tools, plus Node.js 24 LTS with npm. The version files are `.ruby-version` and `.nvmrc`. On Windows, use [RubyInstaller with Devkit](https://jekyllrb.com/docs/windows/) or run the entire toolchain inside WSL with the checkout in the Linux filesystem.

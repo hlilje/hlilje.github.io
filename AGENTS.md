@@ -4,7 +4,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 
 ## Where to make changes
 
-- Edit `index.html`, `about.html`, and `404.html` for page entry points, and `_pages/` for the About and 404 copy.
+- Edit `index.html`, `about.md`, and `404.md` directly. Keep the Markdown permalinks so Jekyll emits `about.html` and `404.html`. Update `last_modified_at` when revising the biography.
 - Edit `_layouts/` and `_includes/` for shared templates and `_data/` for portfolio items and links.
 - Edit `scss/app.scss` and `scss/_settings.scss` for styles. The Node script in `_scripts/styles.mjs` compiles them to `css/app.css`, which Jekyll copies into the site. Keep the generated CSS out of Git.
 - Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` bundles jQuery, What Input and Foundation with esbuild. The scripts include loads the generated `js/app.min.js`. Keep that bundle out of Git and manage dependency versions through npm.

@@ -1,7 +1,4 @@
 # Jekyll
-collections:
-    - pages
-encoding: utf-8
 exclude:
     - LICENSE
     - README.md
@@ -14,12 +11,9 @@ exclude:
     - scss
     - package-lock.json
     - vendor
-markdown: kramdown
 timezone: Europe/Stockholm
 
 # Site variables
 analytics: G-EMRQDVKH1V
-enforce_ssl: hlilje.com
 title: hlilje
 url: https://hlilje.com
-url_short: hlilje.com

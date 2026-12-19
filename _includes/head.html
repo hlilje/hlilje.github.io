@@ -16,11 +16,9 @@
   <meta name="keywords" content="Hampus Liljekvist,hlilje,personal,website,homepage,official">
   <meta name="author" content="Hampus Liljekvist">
 
-  <title>{{ page.title }}</title>
+  <title>{{ site.title | escape }} | {{ page.title | escape }}</title>
 
-  <link rel="canonical" href="{{ site.url }}{{ page.url | replace:'index.html',''
-                                                        | replace:'about.html','about'
-                                                        | replace:'404.html','404' }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <link rel="author" href="/humans.txt">
   <link rel="stylesheet" href="/css/app.css">
 </head>

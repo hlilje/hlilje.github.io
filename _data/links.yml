@@ -1,26 +1,78 @@
-atlas_obscura: ["Atlas Obscura", "https://www.atlasobscura.com/users/hlilje"]
-backloggd: ["Backloggd", "https://www.backloggd.com/u/hlilje/"]
-bandcamp: ["Bandcamp", "https://hlilje.bandcamp.com/"]
-bandcamp_fan: ["Bandcamp Fan", "https://bandcamp.com/hlilje"]
-facebook: ["Facebook", "https://www.facebook.com/hampus.liljekvist"]
-flickr: ["Flickr", "https://www.flickr.com/people/hlilje/"]
-github: ["GitHub", "https://github.com/hlilje"]
-goodreads: ["Goodreads", "https://www.goodreads.com/hlilje"]
-instagram: ["Instagram", "https://instagram.com/hlilje/"]
-kattis: ["Kattis", "https://kth.kattis.com/users/hlilje"]
-kth_homepage: ["KTH Homepage", "https://www.csc.kth.se/~hlilje/"]
-kth_profile: ["KTH Profile", "https://www.kth.se/profile/hlilje/"]
-lastfm: ["Last.fm", "https://www.last.fm/user/hlilje"]
-letterboxd: ["Letterboxd", "https://letterboxd.com/hlilje/"]
-linkedin: ["LinkedIn", "https://www.linkedin.com/in/hlilje/"]
-reddit: ["reddit", "https://www.reddit.com/user/Superkargoeren/"]
-runkeeper: ["Runkeeper", "https://runkeeper.com/user/hlilje"]
-songkick: ["Songkick", "https://www.songkick.com/users/hlilje"]
-soundcloud: ["SoundCloud", "https://soundcloud.com/hlilje"]
-spotify: ["Spotify", "https://open.spotify.com/user/vaexelverkan"]
-steam: ["Steam", "https://steamcommunity.com/id/hlilje"]
-tumblr: ["Tumblr", "https://hlilje.tumblr.com/"]
-twitch: ["Twitch", "https://www.twitch.tv/hlilje"]
-twitter: ["Twitter", "https://twitter.com/hlilje"]
-xbox: ["Xbox", "https://account.xbox.com/en-gb/profile?gamertag=hlilje"]
-youtube: ["YouTube", "https://www.youtube.com/@hlilje"]
+atlas_obscura:
+  name: Atlas Obscura
+  url: https://www.atlasobscura.com/users/hlilje
+backloggd:
+  name: Backloggd
+  url: https://www.backloggd.com/u/hlilje/
+bandcamp:
+  name: Bandcamp
+  url: https://hlilje.bandcamp.com/
+bandcamp_fan:
+  name: Bandcamp Fan
+  url: https://bandcamp.com/hlilje
+facebook:
+  name: Facebook
+  url: https://www.facebook.com/hampus.liljekvist
+flickr:
+  name: Flickr
+  url: https://www.flickr.com/people/hlilje/
+github:
+  name: GitHub
+  url: https://github.com/hlilje
+goodreads:
+  name: Goodreads
+  url: https://www.goodreads.com/hlilje
+instagram:
+  name: Instagram
+  url: https://instagram.com/hlilje/
+kattis:
+  name: Kattis
+  url: https://kth.kattis.com/users/hlilje
+kth_homepage:
+  name: KTH Homepage
+  url: https://www.csc.kth.se/~hlilje/
+kth_profile:
+  name: KTH Profile
+  url: https://www.kth.se/profile/hlilje/
+lastfm:
+  name: Last.fm
+  url: https://www.last.fm/user/hlilje
+letterboxd:
+  name: Letterboxd
+  url: https://letterboxd.com/hlilje/
+linkedin:
+  name: LinkedIn
+  url: https://www.linkedin.com/in/hlilje/
+reddit:
+  name: reddit
+  url: https://www.reddit.com/user/Superkargoeren/
+runkeeper:
+  name: Runkeeper
+  url: https://runkeeper.com/user/hlilje
+songkick:
+  name: Songkick
+  url: https://www.songkick.com/users/hlilje
+soundcloud:
+  name: SoundCloud
+  url: https://soundcloud.com/hlilje
+spotify:
+  name: Spotify
+  url: https://open.spotify.com/user/vaexelverkan
+steam:
+  name: Steam
+  url: https://steamcommunity.com/id/hlilje
+tumblr:
+  name: Tumblr
+  url: https://hlilje.tumblr.com/
+twitch:
+  name: Twitch
+  url: https://www.twitch.tv/hlilje
+twitter:
+  name: Twitter
+  url: https://twitter.com/hlilje
+xbox:
+  name: Xbox
+  url: https://account.xbox.com/en-gb/profile?gamertag=hlilje
+youtube:
+  name: YouTube
+  url: https://www.youtube.com/@hlilje
