@@ -1,6 +1,6 @@
 # Hampus Liljekvist's personal website
 
-This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages with the custom domain recorded in `CNAME`. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.6.3 and Motion UI.
+This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. Manage the custom domain in **Settings > Pages** and keep `url` in `_config.yml` in sync. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.6.3 and Motion UI.
 
 ## Where to make changes
 

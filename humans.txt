@@ -13,6 +13,10 @@
 
 /* SITE */
   Last update: {{ site.time | date: "%F" }}
-  Standards: HTML5, Sass, CSS3, JavaScript
-  Components: ZURB Foundation, Jekyll, jQuery
-  Software: Git, npm
+  Standards: HTML, CSS, JavaScript
+  Components: Foundation for Sites, Motion UI, jQuery, What Input
+  Generator: Jekyll
+  Build: Dart Sass, PostCSS, Autoprefixer, esbuild
+  Tools: Git, Ruby, Bundler, Node.js, npm
+  Deployment: GitHub Actions
+  Hosting: GitHub Pages
