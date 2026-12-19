@@ -1,8 +1,10 @@
-_site/*
-etc/*
-node_modules/*
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+.bundle/
+vendor/bundle/
+etc/
+node_modules/
 .DS_Store
-yarn-error.log
-
-# Include these folders because Jekyll can't compile Foundation
-# css/*
+npm-debug.log*

@@ -2,30 +2,33 @@
   "name": "hlilje-website",
   "version": "1.0.0",
   "description": "Hampus Liljekvist's personal website.",
-  "main": "gulpfile.js",
   "scripts": {
-    "start": "gulp",
-    "build": "gulp sass"
+    "build": "node _scripts/styles.mjs",
+    "start": "node --watch-path=scss _scripts/styles.mjs"
   },
   "author": "Hampus Liljekvist",
   "license": "MIT",
   "dependencies": {
     "foundation-sites": "6.6.3",
     "jquery": ">=3.5.0",
-    "motion-ui": "~2.0.0",
+    "motion-ui": "2.0.3",
     "what-input": "^5.1.2"
   },
   "devDependencies": {
-    "autoprefixer": "^9.1.5",
-    "browser-sync": "^2.18.13",
-    "gulp": "^4.0.0",
-    "gulp-load-plugins": "^1.1.0",
-    "gulp-postcss": "^8.0.0",
-    "gulp-sass": "^4.0.1"
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "sass": "^1.109.0"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/hlilje/hlilje.github.io.git"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "ie >= 9"
+  ]
 }

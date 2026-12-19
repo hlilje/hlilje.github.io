@@ -1,19 +1,41 @@
-# Hampus Liljekvist's Personal Website
+# Hampus Liljekvist’s personal website
 
-[Hampus Liljekvist](https://twitter.com/hlilje)'s personal GitHub Pages website built using Foundation **6.6.3**.
+[hlilje.com](https://hlilje.com) is a GitHub Pages site built with Jekyll, Foundation for Sites 6.6.3 and Motion UI 2.0.3.
 
-Remember to update the [CDN links](https://github.com/hlilje/hlilje.github.io/blob/master/_includes/scripts.html) when updating dependencies!
+## Local setup
 
-## Useful Commands
+Use Ruby 3.3 with Bundler and native build tools, plus Node.js 24 LTS with npm. The version files are `.ruby-version` and `.nvmrc`. On Windows, use [RubyInstaller with Devkit](https://jekyllrb.com/docs/windows/) or run the entire toolchain inside WSL with the checkout in the Linux filesystem.
 
+Run these commands from the repository root. Clear any old `BUNDLE_GEMFILE` override so Bundler reads this project's Gemfile.
+
+```sh
+bundle install
+npm ci
+npm run build
+bundle exec jekyll serve --livereload
 ```
-yarn                                   // Install dependencies
-yarn upgrade foundation-sites@x.y.z    // Upgrade Foundation to version x.y.z
-foundation watch                       // Watch for Sass changes (and start local server)
-jekyll serve                           // Watch for Jekyll changes and start local server
+
+Open [localhost:4000](http://localhost:4000/). Jekyll rebuilds pages as you edit them. Restart the server after changing `_config.yml`. For content-only changes, the committed stylesheet lets you skip the npm commands.
+
+For Sass development, run `npm start` in a second terminal. It compiles `scss/app.scss` and watches the `scss/` directory. Jekyll serves the resulting `css/app.css` and handles live reload.
+
+## Production build
+
+After installing dependencies, run the following in a POSIX shell.
+
+```sh
+npm run build
+JEKYLL_ENV=production bundle exec jekyll build
 ```
 
-## Useful URLs
+Inspect `_site/` and check the home, About and 404 pages on mobile and desktop. Keep `_site/` out of Git.
 
-- [Validate HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fhlilje.com%2F)
-- [Validate links](https://validator.w3.org/checklink?uri=https%3A%2F%2Fhlilje.com%2F&hide_type=all&depth=&check=Check)
+Branch-based GitHub Pages builds skip npm. **Commit the regenerated `css/app.css` with style changes** until a [custom GitHub Actions workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) builds the stylesheet before Jekyll and deploys `_site/`.
+
+## Dependencies
+
+- Bundler locks the [GitHub Pages stack](https://pages.github.com/versions/) for [local testing](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll). Review the Pages release before updating the Gemfile pin. Commit both lockfiles when their dependencies change.
+- `_scripts/styles.mjs` uses Dart Sass and PostCSS with Autoprefixer. Browser targets live in `package.json`. Foundation 6.6.3 still uses legacy Sass imports and emits a warning about `color-adjust` in its print styles. Motion UI 2.0.3 is deprecated and retained for visual compatibility.
+- The browser loads JavaScript from the CDN URLs in [the scripts include](_includes/scripts.html). When upgrading a browser dependency, update its URL and integrity hash together.
+
+[Validate HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fhlilje.com%2F) · [Check links](https://validator.w3.org/checklink?uri=https%3A%2F%2Fhlilje.com%2F&hide_type=all&depth=&check=Check)

@@ -6,12 +6,14 @@ exclude:
     - LICENSE
     - README.md
     - etc
-    - gulpfile.js
+    - AGENTS.md
+    - Gemfile
+    - Gemfile.lock
     - node_modules
     - package.json
     - scss
-    - yarn-error.log
-    - yarn.lock
+    - package-lock.json
+    - vendor
 markdown: kramdown
 timezone: Europe/Stockholm
 
