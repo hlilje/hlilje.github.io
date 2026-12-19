@@ -3,19 +3,20 @@
   "version": "1.0.0",
   "description": "Hampus Liljekvist's personal website.",
   "scripts": {
-    "build": "node _scripts/styles.mjs",
-    "start": "node --watch-path=scss _scripts/styles.mjs"
+    "build": "node _scripts/build.mjs",
+    "start": "node --watch-path=scss --watch-path=_scripts _scripts/build.mjs"
   },
   "author": "Hampus Liljekvist",
   "license": "MIT",
   "dependencies": {
     "foundation-sites": "6.6.3",
-    "jquery": ">=3.5.0",
+    "jquery": "3.5.1",
     "motion-ui": "2.0.3",
-    "what-input": "^5.1.2"
+    "what-input": "5.2.10"
   },
   "devDependencies": {
     "autoprefixer": "^10.7.1",
+    "esbuild": "^0.28.2",
     "postcss": "^8.5.35",
     "sass": "^1.109.0"
   },

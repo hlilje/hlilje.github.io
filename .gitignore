@@ -9,3 +9,4 @@ node_modules/
 /css/app.css
 .DS_Store
 npm-debug.log*
+/js/app.min.js

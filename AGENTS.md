@@ -7,20 +7,20 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 - Edit `index.html`, `about.html`, and `404.html` for page entry points, and `_pages/` for the About and 404 copy.
 - Edit `_layouts/` and `_includes/` for shared templates and `_data/` for portfolio items and links.
 - Edit `scss/app.scss` and `scss/_settings.scss` for styles. The Node script in `_scripts/styles.mjs` compiles them to `css/app.css`, which Jekyll copies into the site. Keep the generated CSS out of Git.
-- The browser loads jQuery, What Input, and Foundation from versioned CDN URLs in `_includes/scripts.html`. The local `js/app.js` initializes Foundation. When updating a CDN dependency, synchronize its version with the dependency change and update the corresponding integrity hash.
+- Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` bundles jQuery, What Input and Foundation with esbuild. The scripts include loads the generated `js/app.min.js`. Keep that bundle out of Git and manage dependency versions through npm.
 
 ## Local build and preview
 
 - Work from the repository root with Ruby 3.3, Bundler, Node.js 24 LTS and npm. See [README.md](README.md) for setup. Clear any external `BUNDLE_GEMFILE` override. Use separate Windows and WSL installs.
 - Run `bundle install` for the pinned GitHub Pages stack and `npm ci` for frontend dependencies. Keep Gemfile.lock and package-lock.json in sync with dependency changes. Check the [Pages dependency table](https://pages.github.com/versions/) before changing the Pages pin.
 - On a fresh checkout, run `npm run build` before the first preview. Run `bundle exec jekyll serve --livereload` and open [localhost:4000](http://localhost:4000/). Restart after editing `_config.yml`.
-- For style changes, run `npm run build` and verify the rendered styles. Use `npm start` in a second terminal to watch Sass files. Dart Sass loads Foundation and Motion UI from node_modules. Preserve the shared import order and browser targets. Foundation's print styles trigger a known Autoprefixer warning about `color-adjust`.
+- For style changes, run `npm run build` and verify the rendered styles. Use `npm start` in a second terminal to watch Sass and JavaScript files. Dart Sass loads Foundation and Motion UI from node_modules. Preserve the shared import order and browser targets. Foundation's print styles trigger a known Autoprefixer warning about `color-adjust`.
 - For a production check, run `npm run build` followed by `JEKYLL_ENV=production bundle exec jekyll build` in a POSIX shell. Inspect `_site/` and keep it out of commits.
 
 ## Check the result and publish
 
 - Preview the home, About, and 404 pages. For layout or script changes, check narrow and wide viewports, exercise the responsive navigation, and look for missing assets or script errors in the browser developer tools.
-- Check `.github/workflows/pages.yml` when changing build commands. Pull requests targeting `master` build and validate the site. Only pushes and manual runs on `master` can deploy. Keep the Pages source set to GitHub Actions so npm builds the stylesheet before Jekyll runs. Verify the deployment after pushing.
+- Check `.github/workflows/pages.yml` when changing build commands. Pull requests targeting `master` build and validate the site. Only pushes and manual runs on `master` can deploy. Keep the Pages source set to GitHub Actions so npm builds CSS and JavaScript before Jekyll runs. Verify the deployment after pushing.
 
 ## References
 
