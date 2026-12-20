@@ -2,7 +2,6 @@
 
 @import 'settings';
 @import 'foundation';
-@import 'motion-ui';
 
 @font-face {
   font-family: Roboto;
@@ -109,16 +108,9 @@ button:focus-visible {
   }
 }
 
-// Avoid flashing the expanded mobile menu while Foundation loads.
-@media (scripting: enabled) {
-  @include breakpoint(small only) {
-    .no-js .top-bar {
-      display: none;
-    }
-  }
-}
-
-.no-js .title-bar {
+// Foundation sets display: flex on both bars, overriding the hidden attribute.
+.title-bar[hidden],
+.top-bar[hidden] {
   display: none;
 }
 

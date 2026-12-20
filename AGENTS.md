@@ -1,13 +1,13 @@
 # Hampus Liljekvist's personal website
 
-This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. Manage the custom domain in **Settings > Pages** and keep `url` in `_config.yml` in sync. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.6.3. Motion UI is available to Sass.
+This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. Manage the custom domain in **Settings > Pages** and keep `url` in `_config.yml` in sync. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.6.3 for styles and native JavaScript for navigation.
 
 ## Where to make changes
 
 - Edit `index.html`, `about.md`, and `404.md` directly. Keep the Markdown permalinks so Jekyll emits `about.html` and `404.html`. Update `last_modified_at` when revising the biography.
 - Edit `_layouts/` and `_includes/` for shared templates and `_data/` for portfolio items and links.
 - Edit `scss/app.scss` and `scss/_settings.scss` for styles. The Node script in `_scripts/styles.mjs` compiles them to `css/app.css`, which Jekyll copies into the site. Keep the generated CSS out of Git.
-- Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` bundles jQuery, What Input and Foundation’s responsive toggle with esbuild. The scripts include loads the generated `js/app.min.js`. Keep that bundle out of Git and manage dependency versions through npm.
+- Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` minifies the native navigation script with esbuild. Keep navigation links usable if the script fails to load. The scripts include loads the generated `js/app.min.js`. Keep that bundle out of Git and manage dependency versions through npm.
 - Keep local WOFF2 fonts and their licenses in `fonts/`. The footer uses `images/social.svg` symbols keyed by `_data/links.yml`. Preserve attribution when replacing artwork. See README.md for asset sources.
 - Maintain sharing metadata in `_includes/head.html`. Check the generated sitemap and robots file when adding pages or changing URLs.
 
@@ -16,7 +16,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 - Work from the repository root with Ruby 3.3, Bundler, Node.js 24 LTS and npm. See [README.md](README.md) for setup. Clear any external `BUNDLE_GEMFILE` override. Use separate Windows and WSL installs.
 - Run `bundle install` for standalone Jekyll 4.4 and `npm ci` for frontend dependencies. Keep Gemfile.lock and package-lock.json in sync with dependency changes.
 - On a fresh checkout, run `npm run build` before the first preview. Run `bundle exec jekyll serve --livereload` and open [localhost:4000](http://localhost:4000/). Restart after editing `_config.yml`.
-- For style changes, run `npm run build` and verify the rendered styles. Use `npm start` in a second terminal to watch Sass and JavaScript files. Dart Sass loads Foundation and Motion UI from node_modules. Preserve the shared import order and browser targets. Foundation's print styles trigger a known Autoprefixer warning about `color-adjust`.
+- For style changes, run `npm run build` and verify the rendered styles. Use `npm start` in a second terminal to watch Sass and JavaScript files. Dart Sass loads Foundation from node_modules. Preserve the shared import order and browser targets. Foundation's print styles trigger a known Autoprefixer warning about `color-adjust`.
 - For a production check, run `npm run build` followed by `JEKYLL_ENV=production bundle exec jekyll build` in a POSIX shell. Inspect `_site/` and keep it out of commits.
 
 ## Check the result and publish

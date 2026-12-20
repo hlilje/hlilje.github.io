@@ -14,7 +14,7 @@
 /* SITE */
   Last update: {{ site.time | date: "%F" }}
   Standards: HTML, CSS, JavaScript
-  Components: Foundation for Sites, jQuery, What Input
+  Components: Foundation for Sites (CSS)
   Fonts: Roboto, Source Sans Pro, Montserrat
   Icons: Font Awesome Free 7.3.1 by Fonticons, Inc. (CC BY 4.0)
   Generator: Jekyll

@@ -1,16 +1,19 @@
-import $ from 'jquery';
-import 'what-input';
-import 'foundation-sites/js/entries/plugins/foundation.responsiveToggle';
+const menu = document.getElementById('responsive-menu');
+const bar = document.querySelector('.title-bar');
+const toggle = bar.querySelector('button');
+// Match Foundation's medium breakpoint in scss/_settings.scss.
+const desktop = window.matchMedia('(min-width: 40em)');
 
-$(document).foundation();
-
-const menu = $('#responsive-menu');
-const toggle = $('[data-toggle="responsive-menu"]');
-
-function syncMenuState() {
-  toggle.attr('aria-expanded', menu.is(':visible') ? 'true' : 'false');
+function setExpanded(expanded) {
+  menu.hidden = !expanded;
+  toggle.setAttribute('aria-expanded', String(expanded));
 }
 
-$('.title-bar').on('toggled.zf.responsiveToggle', syncMenuState);
-$(window).on('changed.zf.mediaquery', syncMenuState);
-syncMenuState();
+function syncLayout() {
+  bar.hidden = desktop.matches;
+  setExpanded(desktop.matches);
+}
+
+toggle.addEventListener('click', () => setExpanded(menu.hidden));
+desktop.addEventListener('change', syncLayout);
+syncLayout();

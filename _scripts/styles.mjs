@@ -6,9 +6,9 @@ import * as sass from 'sass';
 const from = 'scss/app.scss';
 const to = 'css/app.css';
 const { css } = sass.compile(from, {
-  loadPaths: ['node_modules/foundation-sites/scss', 'node_modules/motion-ui/src'],
+  loadPaths: ['node_modules/foundation-sites/scss'],
   style: 'compressed',
-  // Foundation 6 and Motion UI share settings through legacy imports.
+  // Foundation 6 uses legacy Sass imports.
   silenceDeprecations: ['import'],
   quietDeps: true,
 });
