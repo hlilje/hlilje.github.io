@@ -1,6 +1,6 @@
 # Hampus Liljekvist's personal website
 
-This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. Manage the custom domain in **Settings > Pages** and keep `url` in `_config.yml` in sync. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.9.0 for styles and native JavaScript for navigation.
+This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. When changing the custom domain in **Settings > Pages**, update both `url` in `_config.yml` and the expected `production` URL in `_scripts/check.mjs`. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.9.0 for styles and native JavaScript for navigation.
 
 ## Where to make changes
 
@@ -22,6 +22,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 
 ## Check the result and publish
 
+- After every change, check `README.md`, `AGENTS.md` and any other relevant documentation against the final implementation. Correct outdated instructions and document any changes to setup, commands, behaviour, testing or deployment before finishing.
 - Preview the home, About, and 404 pages. For layout or script changes, check narrow and wide viewports, exercise the responsive navigation and keyboard skip link, verify local fonts and icons, and look for missing assets or script errors in the browser developer tools.
 - Check `.github/workflows/pages.yml` when changing build commands. Pull requests targeting `master` build and validate the site. Only pushes and manual runs on `master` can deploy. Keep the Pages source set to GitHub Actions so npm builds CSS and JavaScript before Jekyll runs. Verify the deployment after pushing.
 

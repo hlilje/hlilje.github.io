@@ -50,13 +50,17 @@ JEKYLL_ENV=production bundle exec jekyll build
 npm test
 ```
 
-[`npm test`](_scripts/check.mjs) validates the generated HTML, internal links, asset hashes, social icons, sitemap and Person metadata. It tests navigation, script failure, accessibility and print layout in Chromium with external requests blocked. Set `SITE_DIR` to test an alternative Jekyll output directory. When adding a page, update the page list in the check script.
+[`npm test`](_scripts/check.mjs) expects a production build. It validates HTML, internal links, asset hashes, social icons, responsive image files and Person metadata. It checks canonical URLs, Open Graph URLs and images, the sitemap and `robots.txt` against `https://hlilje.com`. It also verifies that the 404 page has a `noindex` directive and no canonical link.
+
+The Chromium tests block external requests and check local font loading, keyboard navigation, the fallback when JavaScript fails and print layout. They run axe accessibility checks, including colour contrast, at seven viewport widths from 320 to 1280 px. On mobile, they check both the collapsed and expanded menu.
+
+Set `SITE_DIR` to test an alternative production build directory. When adding a page, update the page list in the check script.
 
 Inspect `_site/` and keep it out of Git. Analytics loads only in production builds. Check the home, About and 404 pages on both sides of the 640 px navigation breakpoint.
 
 - Compare screenshots after fonts load. Check the portrait at 1× and 2× and confirm that all five footer icons appear.
-- Use Tab and Enter to skip to the main content. Open and close the mobile menu with Enter and Space, then resize the window. With JavaScript disabled or the script request blocked, the navigation should remain visible.
-- Check keyboard focus, a narrow viewport at high zoom and the increased contrast preference. The default palette has known contrast issues on links and the sidebar heading. The automated axe checks exclude color contrast pending design review.
+- Use Tab and Enter to skip to the main content. Test the mobile menu with Enter and Space. Tab into the open menu and press Escape to confirm it closes and focus returns to the Menu button. Resize the window across the breakpoint. With JavaScript disabled or the script request blocked, the navigation should remain visible.
+- Check keyboard focus, a narrow viewport at high zoom and the increased contrast preference.
 - Check print preview for full-width text, readable link URLs and sensible page breaks. The navigation, sidebar and footer are hidden in print.
 - Confirm the sitemap contains the home and About URLs, and that development previews make no analytics requests.
 
