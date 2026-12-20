@@ -23,6 +23,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 ## Check the result and publish
 
 - After every change, check `README.md`, `AGENTS.md` and any other relevant documentation against the final implementation. Correct outdated instructions and document any changes to setup, commands, behaviour, testing or deployment before finishing.
+- When making substantive changes, review the copyright range in `LICENSE`. Keep 2013 as the starting year and update the ending year to the year of the latest substantive change. Leave third-party licence notices intact.
 - Preview the home, About, and 404 pages. For layout or script changes, check narrow and wide viewports, exercise the responsive navigation and keyboard skip link, verify local fonts and icons, and look for missing assets or script errors in the browser developer tools.
 - Check `.github/workflows/pages.yml` when changing build commands. Pull requests targeting `master` build and validate the site. Only pushes and manual runs on `master` can deploy. Keep the Pages source set to GitHub Actions so npm builds CSS and JavaScript before Jekyll runs. Verify the deployment after pushing.
 
