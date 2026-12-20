@@ -3,7 +3,7 @@ layout: page
 permalink: /about
 description: "Information about me and this website"
 title: About
-last_modified_at: "2024-10-13"
+last_modified_at: "2026-12-20"
 ---
 
 # {{ page.title }}
@@ -18,18 +18,18 @@ last_modified_at: "2024-10-13"
 Hi, I'm Hampus Liljekvist, game developer and amateur music producer interested in creating
 compelling virtual experiences (read: video games). By trade a Game Programmer at [Embark Studios](https://www.embark-studios.com/)
 in Stockholm, Sweden, with a Master's degree in Computer Science and Engineering from
-[KTH Royal Institute of Technology]({{ site.data.links.kth_homepage.url }}).
+[KTH Royal Institute of Technology](https://www.kth.se/en).
 
 ## Work
 {:.h3}
 
-I am since August 2021 working as a Game Programmer over at Embark Studios, initially on the unreleased video
+I am since August 2021 working as a Game Programmer over at Embark Studios, initially on the video
 game [ARC Raiders](https://arcraiders.com/) but now on [THE FINALS](https://www.reachthefinals.com/) after doing
 a stint in the shared tech team. I've been mainly focusing on UI and retention features but am now working with
 game modes and auxiliary systems.
 
 Previously I worked as a gameplay/engine programmer at Paradox Development Studio from 2016 to 2021, where the
-first couple of years were spent on the grand strategy/4X video game [Stellaris](https://www.stellaris.com/en/pc)
+first couple of years were spent on the grand strategy/4X video game [Stellaris](https://www.paradoxinteractive.com/games/stellaris/about)
 which included every expansion up until (including) Apocalypse. I mainly did gameplay programming, but was in
 particular responsible for multiplayer stability. I also contributed in other areas such as graphics, UI and
 scripting.
@@ -37,7 +37,7 @@ scripting.
 Eventually I became tasked with starting up a secret project at PDS, which I worked on for a few months.
 
 After that I spent close to a year working on the grand strategy game
-[Imperator: Rome](https://www.gameimperator.com/), first with pre-launch and then with post-launch
+[Imperator: Rome](https://www.paradoxinteractive.com/games/imperator-rome/about), first with pre-launch and then with post-launch
 support. I spent a significant amount of time on the multiplayer aspect of the game, while also
 contributing with gameplay features and bespoke systems.
 
@@ -51,7 +51,7 @@ of the game teams. I also engaged myself in other non-programming activities suc
 recruitment and standardisation.
 
 Before Paradox I've had various summer jobs while studying, for instance developing website features
-for a major chain of building suppliers at [5 Monkeys](https://5monkeys.se/) in 2015, creating
+for a major chain of building suppliers at [5 Monkeys](https://www.5monkeys.se/) in 2015, creating
 an Excel tool for aiding with the analysis of the energy market at [Fortum](https://www.fortum.com/) in
 2014, or revitalising an internal website for product substitution at [Ericsson](https://www.ericsson.com/)
 in 2013.

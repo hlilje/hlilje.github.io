@@ -53,10 +53,18 @@ button:focus-visible {
   outline-offset: -2px;
 }
 
-.external-links {
-  h2 small {
-    color: $dark-gray;
-  }
+.external-links h2 small {
+  color: #626262;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  color: inherit;
+  cursor: pointer;
 }
 
 .footer-bottom {
@@ -77,10 +85,11 @@ button:focus-visible {
 }
 
 .portfolio {
-  padding-top: rem-calc(20);
+  padding-top: rem-calc(10);
 
-  div {
-    padding-bottom: rem-calc(20);
+  a {
+    display: block;
+    padding: rem-calc(10) 0;
     font-family: $title-font-family;
     text-align: center;
   }

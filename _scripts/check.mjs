@@ -7,6 +7,7 @@ import { HtmlValidate } from 'html-validate';
 import { chromium } from 'playwright';
 
 const site = process.env.SITE_DIR || '_site';
+const production = 'https://hlilje.com';
 const origin = 'https://site.test';
 const pages = ['/', '/about', '/404'];
 const validator = new HtmlValidate({
@@ -22,6 +23,14 @@ const validator = new HtmlValidate({
 function localFile(pathname) {
   if (pathname === '/') return join(site, 'index.html');
   return join(site, pages.includes(pathname) ? pathname + '.html' : pathname);
+}
+
+async function checkAccessibility(page, context) {
+  const violations = await page.evaluate(async () => {
+    const result = await axe.run();
+    return result.violations.map(v => [v.id, v.nodes.map(n => n.target)]);
+  });
+  assert.deepEqual(violations, [], context + ': ' + JSON.stringify(violations));
 }
 
 const assets = JSON.parse(await readFile('_data/assets.json', 'utf8'));
@@ -45,12 +54,17 @@ try {
     }
     const path = localFile(url.pathname);
     if (!(await stat(path).catch(() => null))?.size) {
+      if (route.request().isNavigationRequest()) {
+        return route.fulfill({ status: 404, path: localFile('/404') });
+      }
       errors.push('Missing asset: ' + path);
       return route.abort();
     }
     await route.fulfill({ path });
   });
 
+  const robots = await readFile(join(site, 'robots.txt'), 'utf8');
+  assert.deepEqual(robots.match(/^Sitemap:.*$/gmi), [`Sitemap: ${production}/sitemap.xml`]);
   const sitemap = await readFile(join(site, 'sitemap.xml'), 'utf8');
   const locations = await page.evaluate(xml => {
     const doc = new DOMParser().parseFromString(xml, 'application/xml');
@@ -64,20 +78,35 @@ try {
   for (const path of pages) {
     const report = await validator.validateFile(localFile(path));
     assert.ok(report.valid, JSON.stringify(report.results[0]?.messages, null, 2));
-    await page.goto(origin + path);
-    if (path !== '/404') {
-      const url = await page.locator('link[rel=canonical]').getAttribute('href');
-      assert.equal(new URL(url).pathname, path);
-      canonical.push(url);
+    const html = await readFile(localFile(path), 'utf8');
+    assert.doesNotMatch(html, /https?:\/\/(?:localhost|127\.0\.0\.1)\b/);
+    const response = await page.goto(origin + path);
+    assert.equal(response.status(), 200);
+    const canonicalLink = page.locator('link[rel=canonical]');
+    if (path === '/404') {
+      assert.equal(await canonicalLink.count(), 0);
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex');
+    } else {
+      const expected = new URL(path, production).href;
+      assert.equal(await canonicalLink.getAttribute('href'), expected);
+      assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), expected);
+      const image = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'));
+      assert.equal(image.origin, production);
+      assert.ok((await stat(localFile(image.pathname))).isFile());
+      canonical.push(expected);
     }
     if (path === '/') {
       const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       assert.equal(person['@type'], 'Person');
-      assert.ok(person.name && person.url);
+      assert.ok(person.name);
+      assert.equal(new URL(person.url).href, production + '/');
     }
 
     const links = await page.locator('a, link, script[src], img, use').evaluateAll(nodes =>
       nodes.map(node => node.getAttribute('href') || node.getAttribute('src')));
+    for (const srcset of await page.locator('img[srcset]').evaluateAll(images => images.map(i => i.srcset))) {
+      links.push(...srcset.split(',').map(candidate => candidate.trim().split(/\s+/)[0]));
+    }
     for (const asset of [...Object.values(assets), '/apple-touch-icon.png']) {
       assert.ok(links.includes(asset), `${path} should reference ${asset}`);
     }
@@ -91,19 +120,39 @@ try {
     assert.ok(await page.locator('footer use').evaluateAll(icons => icons.every(i => i.getBBox().width > 0)));
 
     await page.addScriptTag({ content: axe.source });
-    for (const width of [375, 1280]) {
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('.skip-link:focus').count(), 1);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('main:focus').count(), 1);
+    await page.evaluate(async () => {
+      for (const family of ['Roboto', 'Montserrat', 'Source Sans Pro']) {
+        const faces = await document.fonts.load(`16px "${family}"`);
+        if (!faces.length) throw Error('Missing font: ' + family);
+      }
+    });
+
+    for (const width of [320, 375, 639, 640, 768, 1024, 1280]) {
+      const mobile = width < 640;
+      const context = path + ' at ' + width + 'px';
       await page.setViewportSize({ width, height: 800 });
-      await (width < 640 ? button : menu).waitFor();
-      assert.equal(await menu.isVisible(), width >= 640);
-      assert.equal(await button.isVisible(), width < 640);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      const violations = await page.evaluate(async () => {
-        // Preserve the existing palette until the planned design review.
-        const result = await axe.run({ rules: { 'color-contrast': { enabled: false } } });
-        return result.violations.map(v => [v.id, v.nodes.map(n => n.target)]);
-      });
-      assert.deepEqual(violations, [], path + ' at ' + width + 'px');
-      if (width < 640) {
+      await (mobile ? button : menu).waitFor();
+      assert.equal(await menu.isVisible(), !mobile);
+      assert.equal(await button.isVisible(), mobile);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), context);
+      await checkAccessibility(page, context);
+      if (mobile) {
+        const bounds = await button.boundingBox();
+        assert.ok(bounds.width >= 44 && bounds.height >= 44);
+        await button.locator('.title-bar-title').click();
+        assert.ok(await menu.isVisible());
+        assert.equal(await button.getAttribute('aria-expanded'), 'true');
+        await checkAccessibility(page, context + ' with menu open');
+        await page.keyboard.press('Tab');
+        assert.equal(await menu.locator('a:focus').count(), 1);
+        await page.keyboard.press('Escape');
+        assert.ok(await button.evaluate(el => el === document.activeElement));
+        assert.ok(await menu.isHidden());
+        assert.equal(await button.getAttribute('aria-expanded'), 'false');
         for (const key of ['Enter', 'Space']) {
           await button.press(key);
           assert.equal(await menu.isVisible(), key === 'Enter');
@@ -119,6 +168,11 @@ try {
   }
 
   assert.deepEqual(locations.sort(), canonical.sort());
+  const missing = await page.goto(origin + '/missing/nested/page');
+  assert.equal(missing.status(), 404);
+  assert.equal(await page.locator('main h1').innerText(), '404');
+  assert.ok(await menu.isVisible());
+
   blockScript = true;
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto(origin);

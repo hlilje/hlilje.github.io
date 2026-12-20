@@ -3,7 +3,7 @@ atlas_obscura:
   url: https://www.atlasobscura.com/users/hlilje
 backloggd:
   name: Backloggd
-  url: https://www.backloggd.com/u/hlilje/
+  url: https://backloggd.com/u/hlilje/
 bandcamp:
   name: Bandcamp
   url: https://hlilje.bandcamp.com/
@@ -24,16 +24,10 @@ goodreads:
   url: https://www.goodreads.com/hlilje
 instagram:
   name: Instagram
-  url: https://instagram.com/hlilje/
+  url: https://www.instagram.com/hlilje/
 kattis:
   name: Kattis
   url: https://kth.kattis.com/users/hlilje
-kth_homepage:
-  name: KTH Homepage
-  url: https://www.csc.kth.se/~hlilje/
-kth_profile:
-  name: KTH Profile
-  url: https://www.kth.se/profile/hlilje/
 lastfm:
   name: Last.fm
   url: https://www.last.fm/user/hlilje
@@ -72,7 +66,7 @@ x:
   url: https://x.com/hlilje
 xbox:
   name: Xbox
-  url: https://account.xbox.com/en-gb/profile?gamertag=hlilje
+  url: https://play.xbox.com/user?gamertag=hlilje
 youtube:
   name: YouTube
   url: https://www.youtube.com/@hlilje

@@ -15,5 +15,11 @@ function syncLayout() {
 }
 
 toggle.addEventListener('click', () => setExpanded(menu.hidden));
+bar.closest('header').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !desktop.matches && !menu.hidden) {
+    setExpanded(false);
+    toggle.focus();
+  }
+});
 desktop.addEventListener('change', syncLayout);
 syncLayout();

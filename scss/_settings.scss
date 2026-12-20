@@ -4,7 +4,7 @@ $bar-color: #0a0a0a;
 
 @forward 'foundation' with (
   $foundation-palette: (
-    primary: #6c7a89,
+    primary: #627180,
     secondary: #bdc3c7,
     success: #3adb76,
     warning: #ffae00,
@@ -14,8 +14,8 @@ $bar-color: #0a0a0a;
   $header-font-family: ('Source Sans Pro', $body-font),
   $titlebar-background: $bar-background,
   $titlebar-color: $bar-color,
-  $titlebar-padding: 1rem,
+  $titlebar-padding: 0.25rem 0.75rem,
   $titlebar-icon-color: $bar-color,
-  $titlebar-icon-color-hover: #8a8a8a,
+  $titlebar-icon-color-hover: #626262,
   $topbar-background: $bar-background,
 );
