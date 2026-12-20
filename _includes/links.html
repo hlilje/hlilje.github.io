@@ -3,7 +3,7 @@
   <ul class="vertical menu">
     {% for entry in site.data.links %}
       {% assign link = entry.last %}
-      <li><a href="{{ link.url | xml_escape }}" target="_blank">{{ link.name | xml_escape }}</a></li>
+      <li><a href="{{ link.url | xml_escape }}" target="_blank" rel="noopener">{{ link.name | xml_escape }}</a></li>
     {% endfor %}
   </ul>
 </section>

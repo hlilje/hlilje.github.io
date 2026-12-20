@@ -1,5 +1,6 @@
 <div class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="medium">
-  <button class="menu-icon" type="button" data-toggle="responsive-menu"></button>
+  <button class="menu-icon" type="button" data-toggle="responsive-menu"
+          aria-label="Menu" aria-controls="responsive-menu" aria-expanded="false"></button>
   <div class="title-bar-title">Menu</div>
 </div>
 
@@ -9,9 +10,9 @@
     <nav class="top-bar" id="responsive-menu">
       <ul class="vertical medium-horizontal menu">
         <li class="menu-text">
-          <header><h1><a href="/"><strong>{{ site.title }}</strong></a></h1></header>
+          <header><h1><a href="/"><strong>{{ site.title | escape }}</strong></a></h1></header>
         </li>
-        <li><a href="/about">About</a></li>
+        <li><a href="/about"{% if page.url == "/about" %} aria-current="page"{% endif %}>About</a></li>
         <li><a href="{{ site.data.links.github.url | xml_escape }}">Code</a></li>
         <li><a href="https://music.hlilje.com">Music</a></li>
         <li><a href="https://blog.hlilje.com">Blog</a></li>

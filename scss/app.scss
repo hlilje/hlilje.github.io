@@ -3,8 +3,6 @@
 @import 'settings';
 @import 'foundation';
 @import 'motion-ui';
-@import url(//fonts.googleapis.com/css?family=Roboto|Source+Sans+Pro|Montserrat);
-@import url(//stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css);
 
 // Global styles
 @include foundation-global-styles;
@@ -138,18 +136,17 @@ $title-font-family: Montserrat, $header-font-family;
   }
 }
 
-// Stop other bar from being briefly visible
-.no-js {
+// Avoid flashing the expanded mobile menu while Foundation loads.
+@media (scripting: enabled) {
   @include breakpoint(small only) {
-    .top-bar {
+    .no-js .top-bar {
       display: none;
     }
   }
-  @include breakpoint($topbar-unstack-breakpoint) {
-    .title-bar {
-      display: none;
-    }
-  }
+}
+
+.no-js .title-bar {
+  display: none;
 }
 
 .top-bar ul {

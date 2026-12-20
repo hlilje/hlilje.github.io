@@ -4,15 +4,17 @@
     <footer class="footer-bottom">
       <div class="grid-y">
         <div class="cell">
-          <img src="/images/logo.svg" alt="Logo">
+          <img src="/images/logo.svg" alt="" width="20" height="20">
         </div>
         <div class="cell">
           <ul class="menu">
-            <li><a href="{{ site.data.links.twitter.url | xml_escape }}"><i class="fa fa-twitter fa-fw"></i></a></li>
-            <li><a href="{{ site.data.links.facebook.url | xml_escape }}"><i class="fa fa-facebook fa-fw"></i></a></li>
-            <li><a href="{{ site.data.links.linkedin.url | xml_escape }}"><i class="fa fa-linkedin fa-fw"></i></a></li>
-            <li><a href="{{ site.data.links.reddit.url | xml_escape }}"><i class="fa fa-reddit fa-fw"></i></a></li>
-            <li><a href="{{ site.data.links.instagram.url | xml_escape }}"><i class="fa fa-instagram fa-fw"></i></a></li>
+            {% assign networks = "twitter,facebook,linkedin,reddit,instagram" | split: "," %}
+            {% for network in networks %}
+              {% assign link = site.data.links[network] %}
+              <li>
+                <a href="{{ link.url | xml_escape }}" aria-label="{{ link.name | escape }}"><i class="fa fa-{{ network }} fa-fw" aria-hidden="true"></i></a>
+              </li>
+            {% endfor %}
           </ul>
         </div>
       </div>

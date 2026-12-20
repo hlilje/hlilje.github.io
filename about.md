@@ -8,11 +8,10 @@ last_modified_at: "2024-10-13"
 
 ## {{ page.title }}
 
-<!-- Inline HTML for scrset support -->
 <figure class="profile-picture">
   <img src="/images/profile-picture.jpg"
        srcset="/images/profile-picture.jpg 1x, /images/profile-picture@2x.jpg 2x"
-       alt="Profile picture" class="profile-picture">
+       width="300" height="300" alt="Profile picture" class="profile-picture">
 </figure>
 
 Hi, I'm Hampus Liljekvist, game developer and amateur music producer interested in creating
