@@ -43,9 +43,8 @@ jobs:
 
       - name: Check generated pages and assets
         run: |
-          for file in index.html about.html 404.html css/app.css js/app.min.js; do
-            test -s "_site/$file" || { echo "Missing or empty _site/$file"; exit 1; }
-          done
+          npx playwright install --with-deps --only-shell chromium
+          npm test
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'

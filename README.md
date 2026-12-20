@@ -13,8 +13,8 @@ The shared head in `_includes/head.html` builds canonical URLs, Open Graph previ
 - The Latin 400 WOFF2 files in `fonts/` come from [Google Fonts](https://fonts.google.com/) (Roboto v51, Source Sans Pro v24 and Montserrat v31). The font faces are declared in `scss/app.scss`. Keep each family’s license with its font.
 - `images/social.svg` contains the five brand icons from [Font Awesome Free 7.3.1](https://fontawesome.com/license/free). Keep the symbol IDs in sync with the link keys in `_data/links.yml` and preserve the attribution when updating icons.
 - The About portrait uses 300 × 300 and 600 × 600 progressive JPEGs. Both were optimized losslessly. Lossless AVIF and WebP were larger for these photos. Compare decoded pixels and file sizes before switching formats. The larger portrait also appears in sharing metadata.
-- `images/logo.svg` is both the footer mark and the SVG favicon. Keep `favicon.ico` for fallback.
-- The navigation links are visible by default. A deferred native script enables the menu button below Foundation’s medium breakpoint. Keep the media query in `_scripts/app.js` in sync with `scss/_settings.scss`.
+- `images/logo.svg` is both the footer mark and the SVG favicon. Keep `favicon.ico` for fallback. The 180 × 180 `apple-touch-icon.png` uses the same logo at 144 × 144 on white with 18 px padding.
+- The navigation links are visible by default. A deferred native script enables the menu button below Foundation’s default medium breakpoint (40em). Keep the media query in `_scripts/app.js` in sync if you override that breakpoint.
 
 ## Local setup
 
@@ -29,34 +29,48 @@ npm run build
 bundle exec jekyll serve --livereload
 ```
 
-Open [localhost:4000](http://localhost:4000/). Jekyll rebuilds pages as you edit them. Restart the server after changing `_config.yml`. On subsequent visits, you can skip the npm commands if both generated assets are present and up to date.
+Open [localhost:4000](http://localhost:4000/). Jekyll rebuilds pages as you edit them. Restart the server after changing `_config.yml`. On subsequent visits, you can skip the npm commands if the generated assets and their manifest are present and up to date.
 
 For Sass or JavaScript development, run `npm start` in a second terminal. It rebuilds CSS and JavaScript when files in `scss/` or `_scripts/` change. Jekyll serves both assets and handles live reload.
 
-## Production build
+## Production build and checks
+
+Install the Playwright browser once after `npm ci` and again when upgrading Playwright. On Linux, add `--with-deps` if system libraries are missing.
+
+```sh
+npx playwright install --only-shell chromium
+```
+
 
 After installing dependencies, run the following in a POSIX shell.
 
 ```sh
 npm run build
 JEKYLL_ENV=production bundle exec jekyll build
+npm test
 ```
+
+[`npm test`](_scripts/check.mjs) validates the generated HTML, internal links, asset hashes, social icons, sitemap and Person metadata. It tests navigation, script failure, accessibility and print layout in Chromium with external requests blocked. Set `SITE_DIR` to test an alternative Jekyll output directory. When adding a page, update the page list in the check script.
 
 Inspect `_site/` and keep it out of Git. Analytics loads only in production builds. Check the home, About and 404 pages on both sides of the 640 px navigation breakpoint.
 
 - Compare screenshots after fonts load. Check the portrait at 1× and 2× and confirm that all five footer icons appear.
 - Use Tab and Enter to skip to the main content. Open and close the mobile menu with Enter and Space, then resize the window. With JavaScript disabled or the script request blocked, the navigation should remain visible.
-- Check keyboard focus, a narrow viewport at high zoom and the increased contrast preference. The default palette has known contrast issues on links and the sidebar heading.
+- Check keyboard focus, a narrow viewport at high zoom and the increased contrast preference. The default palette has known contrast issues on links and the sidebar heading. The automated axe checks exclude color contrast pending design review.
+- Check print preview for full-width text, readable link URLs and sensible page breaks. The navigation, sidebar and footer are hidden in print.
 - Confirm the sitemap contains the home and About URLs, and that development previews make no analytics requests.
 
 [The Pages workflow](.github/workflows/pages.yml) builds and checks pull requests targeting `master`. Pushes and manual runs on `master` also upload and deploy `_site/` to GitHub Pages. Only the deploy job has Pages write access.
 
-Git ignores `css/app.css` and `js/app.min.js`. Commit changes to the source files and the workflow will regenerate both assets before Jekyll builds the site.
+## Asset caching
+
+`npm run build` writes `css/app.<hash>.css` and `js/app.<hash>.js`, then records their URLs in `_data/assets.json`. Each hash uses the first 12 hexadecimal characters of the file’s SHA-256 digest. Jekyll reads the manifest through `site.data.assets`. The build removes obsolete hashed files. Git ignores these outputs, so commit only source changes.
 
 ## Dependencies
 
 - Local previews and GitHub Actions use standalone [Jekyll 4.4](https://jekyllrb.com/docs/continuous-integration/github-actions/) through Bundler. GitHub Pages serves the generated site. Commit `Gemfile.lock` and `package-lock.json` when their dependencies change.
-- `_scripts/styles.mjs` uses Dart Sass and PostCSS with Autoprefixer. CSS targets follow Browserslist defaults excluding Internet Explorer in `package.json`. The JavaScript target is ES2020 in `_scripts/build.mjs`. Foundation 6.6.3 still uses legacy Sass imports and emits a warning about `color-adjust` in its print styles.
-- `_scripts/build.mjs` uses esbuild to minify [the native navigation script](_scripts/app.js) into `js/app.min.js`. The [scripts include](_includes/scripts.html) loads this file from the site. Foundation declares jQuery and What Input as peer dependencies, so npm may install them. The browser loads none of these JavaScript libraries.
+- `_scripts/styles.mjs` uses Dart Sass and PostCSS with Autoprefixer. CSS targets follow Browserslist defaults excluding Internet Explorer in `package.json`. The JavaScript target is ES2020 in `_scripts/build.mjs`. Foundation 6.6.3 uses legacy Sass imports. The site includes its screen typography mixins and supplies its own print rules.
+- `_scripts/build.mjs` uses esbuild to minify [the native navigation script](_scripts/app.js) into the hashed JavaScript file. The [scripts include](_includes/scripts.html) loads this file from the site. Foundation declares jQuery and What Input as peer dependencies, so npm may install them. The browser loads none of these JavaScript libraries.
+- [Dependabot](.github/dependabot.yml) checks npm, Bundler and GitHub Actions weekly. It groups minor and patch updates per ecosystem and leaves major upgrades separate. Foundation is excluded until its planned upgrade.
 
 [Validate HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fhlilje.com%2F) · [Check links](https://validator.w3.org/checklink?uri=https%3A%2F%2Fhlilje.com%2F&hide_type=all&depth=&check=Check)

@@ -3,6 +3,8 @@ exclude:
     - LICENSE
     - README.md
     - etc
+    - css/app.css
+    - js/app.min.js
     - AGENTS.md
     - Gemfile
     - Gemfile.lock

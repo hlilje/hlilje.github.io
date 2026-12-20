@@ -1,11 +1,9 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import autoprefixer from 'autoprefixer';
 import postcss from 'postcss';
 import * as sass from 'sass';
 
 const from = 'scss/app.scss';
-const to = 'css/app.css';
-const { css } = sass.compile(from, {
+const compiled = sass.compile(from, {
   loadPaths: ['node_modules/foundation-sites/scss'],
   style: 'compressed',
   // Foundation 6 uses legacy Sass imports.
@@ -13,8 +11,6 @@ const { css } = sass.compile(from, {
   quietDeps: true,
 });
 
-const result = await postcss([autoprefixer()]).process(css, { from, to });
+const result = await postcss([autoprefixer()]).process(compiled.css, { from });
 for (const warning of result.warnings()) console.warn(warning.toString());
-await mkdir('css', { recursive: true });
-await writeFile(to, result.css + '\n');
-console.log(`Built ${to}`);
+export const css = result.css + '\n';

@@ -4,7 +4,8 @@
   "description": "Hampus Liljekvist's personal website.",
   "scripts": {
     "build": "node _scripts/build.mjs",
-    "start": "node --watch-path=scss --watch-path=_scripts _scripts/build.mjs"
+    "start": "node --watch-path=scss --watch-path=_scripts _scripts/build.mjs",
+    "test": "node _scripts/check.mjs"
   },
   "author": "Hampus Liljekvist",
   "license": "MIT",
@@ -13,7 +14,10 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.7.1",
+    "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
+    "html-validate": "^11.29.0",
+    "playwright": "^1.66.1",
     "postcss": "^8.5.35",
     "sass": "^1.109.0"
   },

@@ -1,7 +1,7 @@
 const menu = document.getElementById('responsive-menu');
 const bar = document.querySelector('.title-bar');
 const toggle = bar.querySelector('button');
-// Match Foundation's medium breakpoint in scss/_settings.scss.
+// Match Foundation’s default medium breakpoint.
 const desktop = window.matchMedia('(min-width: 40em)');
 
 function setExpanded(expanded) {

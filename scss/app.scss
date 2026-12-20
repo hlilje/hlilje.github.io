@@ -22,7 +22,9 @@
 }
 
 @include foundation-global-styles;
-@include foundation-typography;
+@include foundation-typography-base;
+@include foundation-typography-helpers;
+@include foundation-text-alignment;
 @include foundation-xy-grid-classes;
 @include foundation-menu;
 @include foundation-menu-icon;
@@ -124,5 +126,58 @@ button:focus-visible {
 
   a {
     text-decoration: underline;
+  }
+}
+
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  .skip-link,
+  header,
+  aside,
+  footer {
+    display: none;
+  }
+
+  body {
+    background: white;
+    font-size: 11pt;
+  }
+
+  .grid-x {
+    display: block;
+  }
+
+  .grid-x > main.cell,
+  .portfolio > .cell {
+    width: 100%;
+  }
+
+  h1,
+  h2 {
+    break-after: avoid;
+  }
+
+  figure,
+  .portfolio > .cell {
+    break-inside: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  a {
+    color: black;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+
+  a[href^='https://']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.9em;
   }
 }
