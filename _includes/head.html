@@ -13,18 +13,40 @@
   </script>
   {% endif %}
   {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
-  <meta name="author" content="Hampus Liljekvist">
+  <meta name="author" content="{{ site.author | escape }}">
 
   <title>{{ site.title | escape }} | {{ page.title | escape }}</title>
 
   {% if page.url == "/404" %}
   <meta name="robots" content="noindex">
   {% else %}
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  <meta property="og:image" content="{{ '/images/profile-picture@2x.jpg' | absolute_url | escape }}">
+  <meta property="og:image:alt" content="{{ site.author | escape }}">
+  {% if page.url == "/" %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ site.author | jsonify }},
+      "url": {{ site.url | jsonify }},
+      "image": {{ '/images/profile-picture@2x.jpg' | absolute_url | jsonify }},
+      "sameAs": [
+        {{ site.data.links.github.url | jsonify }},
+        {{ site.data.links.linkedin.url | jsonify }},
+        {{ site.data.links.x.url | jsonify }}
+      ]
+    }
+  </script>
+  {% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   {% endif %}
   <link rel="author" href="/humans.txt">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%7CSource+Sans+Pro%7CMontserrat">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/app.css">
 </head>

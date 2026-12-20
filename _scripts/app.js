@@ -1,11 +1,11 @@
 import $ from 'jquery';
 import 'what-input';
-import 'foundation-sites';
+import 'foundation-sites/js/entries/plugins/foundation.responsiveToggle';
 
 $(document).foundation();
 
-var menu = $('#responsive-menu');
-var toggle = $('[data-toggle="responsive-menu"]');
+const menu = $('#responsive-menu');
+const toggle = $('[data-toggle="responsive-menu"]');
 
 function syncMenuState() {
   toggle.attr('aria-expanded', menu.is(':visible') ? 'true' : 'false');

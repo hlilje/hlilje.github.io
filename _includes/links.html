@@ -1,9 +1,7 @@
-<section class="external-links">
-  <h2><small>Links</small></h2>
-  <ul class="vertical menu">
-    {% for entry in site.data.links %}
-      {% assign link = entry.last %}
-      <li><a href="{{ link.url | xml_escape }}" target="_blank" rel="noopener">{{ link.name | xml_escape }}</a></li>
-    {% endfor %}
-  </ul>
-</section>
+<h2 id="links-heading"><small>Links</small></h2>
+<ul class="vertical menu">
+  {% for entry in site.data.links %}
+    {% assign link = entry.last %}
+    <li><a href="{{ link.url | xml_escape }}" target="_blank" rel="noopener">{{ link.name | xml_escape }}</a></li>
+  {% endfor %}
+</ul>

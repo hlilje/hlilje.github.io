@@ -5,16 +5,18 @@
 /* humanstxt.org */
 
 /* TEAM */
-  Developer: Hampus Liljekvist
+  Developer: {{ site.author }}
   Site: hlilje.com
-  Twitter: hlilje
+  X: hlilje
   GitHub: hlilje
   Location: Stockholm, Sweden
 
 /* SITE */
   Last update: {{ site.time | date: "%F" }}
   Standards: HTML, CSS, JavaScript
-  Components: Foundation for Sites, Motion UI, jQuery, What Input
+  Components: Foundation for Sites, jQuery, What Input
+  Fonts: Roboto, Source Sans Pro, Montserrat
+  Icons: Font Awesome Free 7.3.1 by Fonticons, Inc. (CC BY 4.0)
   Generator: Jekyll
   Build: Dart Sass, PostCSS, Autoprefixer, esbuild
   Tools: Git, Ruby, Bundler, Node.js, npm

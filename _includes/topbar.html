@@ -1,23 +1,17 @@
 <div class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="medium">
   <button class="menu-icon" type="button" data-toggle="responsive-menu"
           aria-label="Menu" aria-controls="responsive-menu" aria-expanded="false"></button>
-  <div class="title-bar-title">Menu</div>
+  <div class="title-bar-title" aria-hidden="true">Menu</div>
 </div>
 
-<div class="grid-x">
-  <div class="cell auto"></div>
-  <div class="cell shrink">
-    <nav class="top-bar" id="responsive-menu">
-      <ul class="vertical medium-horizontal menu">
-        <li class="menu-text">
-          <header><h1><a href="/"><strong>{{ site.title | escape }}</strong></a></h1></header>
-        </li>
-        <li><a href="/about"{% if page.url == "/about" %} aria-current="page"{% endif %}>About</a></li>
-        <li><a href="{{ site.data.links.github.url | xml_escape }}">Code</a></li>
-        <li><a href="https://music.hlilje.com">Music</a></li>
-        <li><a href="https://blog.hlilje.com">Blog</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="cell auto"></div>
-</div>
+<nav class="top-bar" id="responsive-menu" aria-label="Main">
+  <ul class="vertical medium-horizontal menu">
+    <li class="menu-text">
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}><strong>{{ site.title | escape }}</strong></a>
+    </li>
+    <li><a href="/about"{% if page.url == "/about" %} aria-current="page"{% endif %}>About</a></li>
+    <li><a href="{{ site.data.links.github.url | xml_escape }}">Code</a></li>
+    <li><a href="https://music.hlilje.com">Music</a></li>
+    <li><a href="https://blog.hlilje.com">Blog</a></li>
+  </ul>
+</nav>

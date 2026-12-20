@@ -6,12 +6,13 @@ title: About
 last_modified_at: "2024-10-13"
 ---
 
-## {{ page.title }}
+# {{ page.title }}
+{:.h2}
 
 <figure class="profile-picture">
   <img src="/images/profile-picture.jpg"
        srcset="/images/profile-picture.jpg 1x, /images/profile-picture@2x.jpg 2x"
-       width="300" height="300" alt="Profile picture" class="profile-picture">
+       width="300" height="300" alt="Hampus Liljekvist" class="profile-picture">
 </figure>
 
 Hi, I'm Hampus Liljekvist, game developer and amateur music producer interested in creating
@@ -19,7 +20,8 @@ compelling virtual experiences (read: video games). By trade a Game Programmer a
 in Stockholm, Sweden, with a Master's degree in Computer Science and Engineering from
 [KTH Royal Institute of Technology]({{ site.data.links.kth_homepage.url }}).
 
-### Work
+## Work
+{:.h3}
 
 I am since August 2021 working as a Game Programmer over at Embark Studios, initially on the unreleased video
 game [ARC Raiders](https://arcraiders.com/) but now on [THE FINALS](https://www.reachthefinals.com/) after doing
@@ -57,9 +59,10 @@ in 2013.
 For a full list of work and work-related projects, check out my
 [LinkedIn profile]({{ site.data.links.linkedin.url }}).
 
-### Contact
+## Contact
+{:.h3}
 
-Do feel free to reach out, for instance on [Twitter]({{ site.data.links.twitter.url }})
+Do feel free to reach out, for instance on [X]({{ site.data.links.x.url }})
 or [LinkedIn]({{ site.data.links.linkedin.url }}).
 
 <small>[Last updated <time datetime="{{ page.last_modified_at }}">{{ page.last_modified_at }}</time>]({{ site.data.links.github.url | xml_escape }}/hlilje.github.io)</small>

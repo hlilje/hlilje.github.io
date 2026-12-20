@@ -1,13 +1,15 @@
 # Hampus Liljekvist's personal website
 
-This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. Manage the custom domain in **Settings > Pages** and keep `url` in `_config.yml` in sync. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.6.3 and Motion UI.
+This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. Manage the custom domain in **Settings > Pages** and keep `url` in `_config.yml` in sync. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.6.3. Motion UI is available to Sass.
 
 ## Where to make changes
 
 - Edit `index.html`, `about.md`, and `404.md` directly. Keep the Markdown permalinks so Jekyll emits `about.html` and `404.html`. Update `last_modified_at` when revising the biography.
 - Edit `_layouts/` and `_includes/` for shared templates and `_data/` for portfolio items and links.
 - Edit `scss/app.scss` and `scss/_settings.scss` for styles. The Node script in `_scripts/styles.mjs` compiles them to `css/app.css`, which Jekyll copies into the site. Keep the generated CSS out of Git.
-- Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` bundles jQuery, What Input and Foundation with esbuild. The scripts include loads the generated `js/app.min.js`. Keep that bundle out of Git and manage dependency versions through npm.
+- Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` bundles jQuery, What Input and Foundation’s responsive toggle with esbuild. The scripts include loads the generated `js/app.min.js`. Keep that bundle out of Git and manage dependency versions through npm.
+- Keep local WOFF2 fonts and their licenses in `fonts/`. The footer uses `images/social.svg` symbols keyed by `_data/links.yml`. Preserve attribution when replacing artwork. See README.md for asset sources.
+- Maintain sharing metadata in `_includes/head.html`. Check the generated sitemap and robots file when adding pages or changing URLs.
 
 ## Local build and preview
 
@@ -19,7 +21,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 
 ## Check the result and publish
 
-- Preview the home, About, and 404 pages. For layout or script changes, check narrow and wide viewports, exercise the responsive navigation, and look for missing assets or script errors in the browser developer tools.
+- Preview the home, About, and 404 pages. For layout or script changes, check narrow and wide viewports, exercise the responsive navigation and keyboard skip link, verify local fonts and icons, and look for missing assets or script errors in the browser developer tools.
 - Check `.github/workflows/pages.yml` when changing build commands. Pull requests targeting `master` build and validate the site. Only pushes and manual runs on `master` can deploy. Keep the Pages source set to GitHub Actions so npm builds CSS and JavaScript before Jekyll runs. Verify the deployment after pushing.
 
 ## References

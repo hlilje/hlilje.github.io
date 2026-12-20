@@ -6,7 +6,7 @@ await build({
   outfile: 'js/app.min.js',
   bundle: true,
   minify: true,
-  target: 'es5',
+  target: 'es2020',
   legalComments: 'eof',
   logLevel: 'info',
 });

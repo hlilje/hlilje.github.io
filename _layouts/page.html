@@ -3,15 +3,13 @@ layout: default
 ---
 <div class="grid-container">
   <div class="grid-x grid-padding-x">
-    <div class="cell large-8 medium-8">
-      <main>
-        <article>
-          {{ content }}
-        </article>
-      </main>
-    </div>
-    <div class="cell large-4 medium-4">
+    <main id="main" tabindex="-1" class="cell medium-8">
+      <article>
+        {{ content }}
+      </article>
+    </main>
+    <aside class="cell medium-4 external-links" aria-labelledby="links-heading">
       {% include links.html %}
-    </div>
+    </aside>
   </div>
 </div>
