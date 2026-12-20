@@ -1,6 +1,6 @@
 # Hampus Liljekvist's personal website
 
-This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. Manage the custom domain in **Settings > Pages** and keep `url` in `_config.yml` in sync. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.6.3 for styles and native JavaScript for navigation.
+This is the source for [hlilje.com](https://hlilje.com), a personal site hosted on GitHub Pages. GitHub Actions deploys the site. Manage the custom domain in **Settings > Pages** and keep `url` in `_config.yml` in sync. Jekyll renders the site from the repository root. The UI uses Foundation for Sites 6.9.0 for styles and native JavaScript for navigation.
 
 ## Where to make changes
 
@@ -17,7 +17,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 - Work from the repository root with Ruby 3.3, Bundler, Node.js 24 LTS and npm. See [README.md](README.md) for setup. Clear any external `BUNDLE_GEMFILE` override. Use separate Windows and WSL installs.
 - Run `bundle install` for standalone Jekyll 4.4 and `npm ci` for frontend dependencies. Keep Gemfile.lock and package-lock.json in sync with dependency changes.
 - On a fresh checkout, run `npm run build` before the first preview. Run `bundle exec jekyll serve --livereload` and open [localhost:4000](http://localhost:4000/). Restart after editing `_config.yml`.
-- For style changes, run `npm run build` and verify the rendered styles. Use `npm start` in a second terminal to watch Sass and JavaScript files. Dart Sass loads Foundation from node_modules. Preserve the shared import order and browser targets.
+- For style changes, run `npm run build` and verify the rendered styles. Use `npm start` in a second terminal to watch Sass and JavaScript files. Dart Sass loads Foundation from node_modules. Configure Foundation through `@forward` in `scss/_settings.scss` and preserve the browser targets.
 - For a production check, run `npm run build` followed by `JEKYLL_ENV=production bundle exec jekyll build` in a POSIX shell. Run `npm test` against the generated site. Install Chromium with `npx playwright install --only-shell chromium` after installing or upgrading Playwright. Keep `_site/` out of commits.
 
 ## Check the result and publish
@@ -30,5 +30,5 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 - [Jekyll with GitHub Actions](https://jekyllrb.com/docs/continuous-integration/github-actions/)
 - [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [Jekyll documentation](https://jekyllrb.com/docs/)
-- [Foundation 6.6.3 source](https://github.com/foundation/foundation-sites/tree/v6.6.3)
+- [Foundation 6.9.0 source](https://github.com/foundation/foundation-sites/tree/v6.9.0)
 - [Foundation Sass](https://get.foundation/sites/docs/sass.html), [XY Grid](https://get.foundation/sites/docs/xy-grid.html), and [JavaScript](https://get.foundation/sites/docs/javascript.html)

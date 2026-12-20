@@ -1,6 +1,6 @@
 # Hampus Liljekvist’s personal website
 
-[hlilje.com](https://hlilje.com) is a GitHub Pages site built with Jekyll, Foundation for Sites 6.6.3 and a small set of custom styles.
+[hlilje.com](https://hlilje.com) is a GitHub Pages site built with Jekyll, Foundation for Sites 6.9.0 and a small set of custom styles.
 
 ## Editing pages
 
@@ -69,8 +69,8 @@ Inspect `_site/` and keep it out of Git. Analytics loads only in production buil
 ## Dependencies
 
 - Local previews and GitHub Actions use standalone [Jekyll 4.4](https://jekyllrb.com/docs/continuous-integration/github-actions/) through Bundler. GitHub Pages serves the generated site. Commit `Gemfile.lock` and `package-lock.json` when their dependencies change.
-- `_scripts/styles.mjs` uses Dart Sass and PostCSS with Autoprefixer. CSS targets follow Browserslist defaults excluding Internet Explorer in `package.json`. The JavaScript target is ES2020 in `_scripts/build.mjs`. Foundation 6.6.3 uses legacy Sass imports. The site includes its screen typography mixins and supplies its own print rules.
-- `_scripts/build.mjs` uses esbuild to minify [the native navigation script](_scripts/app.js) into the hashed JavaScript file. The [scripts include](_includes/scripts.html) loads this file from the site. Foundation declares jQuery and What Input as peer dependencies, so npm may install them. The browser loads none of these JavaScript libraries.
-- [Dependabot](.github/dependabot.yml) checks npm, Bundler and GitHub Actions weekly. It groups minor and patch updates per ecosystem and leaves major upgrades separate. Foundation is excluded until its planned upgrade.
+- `_scripts/styles.mjs` uses Dart Sass and PostCSS with Autoprefixer. CSS targets follow Browserslist defaults excluding Internet Explorer in `package.json`. The JavaScript target is ES2020 in `_scripts/build.mjs`. `scss/_settings.scss` configures Foundation with `@forward` and `scss/app.scss` loads it with `@use`. Only dependency warnings are silenced. The site includes its screen typography mixins and supplies its own print rules.
+- `_scripts/build.mjs` uses esbuild to minify [the native navigation script](_scripts/app.js) into the hashed JavaScript file. The [scripts include](_includes/scripts.html) loads this file from the site. Foundation declares jQuery, Motion UI and What Input as peer dependencies, so npm may install them. The browser loads none of these JavaScript libraries.
+- [Dependabot](.github/dependabot.yml) checks npm, Bundler and GitHub Actions weekly. It groups minor and patch updates per ecosystem and leaves major upgrades separate.
 
 [Validate HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fhlilje.com%2F) · [Check links](https://validator.w3.org/checklink?uri=https%3A%2F%2Fhlilje.com%2F&hide_type=all&depth=&check=Check)

@@ -1,7 +1,6 @@
 @charset 'utf-8';
 
-@import 'settings';
-@import 'foundation';
+@use 'settings' as *;
 
 @font-face {
   font-family: Roboto;

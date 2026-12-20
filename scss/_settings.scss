@@ -1,19 +1,21 @@
-// Overrides for Foundation for Sites 6.6.3.
-$foundation-palette: (
-  primary: #6c7a89,
-  secondary: #bdc3c7,
-  success: #3adb76,
-  warning: #ffae00,
-  alert: #cc4b37,
+$body-font: Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$bar-background: #fefefe;
+$bar-color: #0a0a0a;
+
+@forward 'foundation' with (
+  $foundation-palette: (
+    primary: #6c7a89,
+    secondary: #bdc3c7,
+    success: #3adb76,
+    warning: #ffae00,
+    alert: #cc4b37,
+  ),
+  $body-font-family: $body-font,
+  $header-font-family: ('Source Sans Pro', $body-font),
+  $titlebar-background: $bar-background,
+  $titlebar-color: $bar-color,
+  $titlebar-padding: 1rem,
+  $titlebar-icon-color: $bar-color,
+  $titlebar-icon-color-hover: #8a8a8a,
+  $topbar-background: $bar-background,
 );
-
-$body-font-family: Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-$header-font-family: 'Source Sans Pro', $body-font-family;
-
-$titlebar-background: #fefefe;
-$titlebar-color: #0a0a0a;
-$titlebar-padding: 1rem;
-$titlebar-icon-color: $titlebar-color;
-$titlebar-icon-color-hover: #8a8a8a;
-$topbar-background: $titlebar-background;
-$topbar-title-spacing: 2rem;

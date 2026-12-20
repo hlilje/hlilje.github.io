@@ -6,8 +6,6 @@ const from = 'scss/app.scss';
 const compiled = sass.compile(from, {
   loadPaths: ['node_modules/foundation-sites/scss'],
   style: 'compressed',
-  // Foundation 6 uses legacy Sass imports.
-  silenceDeprecations: ['import'],
   quietDeps: true,
 });
 
