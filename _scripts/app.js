@@ -47,7 +47,10 @@ function setupAnalytics(promptBar) {
     });
     gtag('consent', 'update', { analytics_storage: 'granted' });
     gtag('js', new Date());
-    gtag('config', id);
+    gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
     const script = document.createElement('script');
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
     document.head.append(script);

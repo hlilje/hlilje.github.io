@@ -213,6 +213,9 @@ try {
     consent.locator('[value="allow"]').click()
   ]);
   assert.equal(tags, 1);
+  const config = await page.evaluate(() => window.dataLayer.find(entry => entry[0] === "config")[2]);
+  assert.equal(config.allow_google_signals, false);
+  assert.equal(config.allow_ad_personalization_signals, false);
   await page.reload();
   assert.equal(tags, 2);
   assert.ok(await consent.isHidden());
