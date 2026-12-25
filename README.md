@@ -56,7 +56,7 @@ The Chromium tests block external requests and check local font loading, keyboar
 
 Set `SITE_DIR` to test an alternative production build directory. When adding a page, update the page list in the check script.
 
-Inspect `_site/` and keep it out of Git. Analytics loads only in production builds. Check the home, About and 404 pages on both sides of the 640 px navigation breakpoint.
+Inspect `_site/` and keep it out of Git. Only production builds show the opt-in bar, fixed to the bottom of the viewport with space below the footer. It uses Foundation’s Callout, Button and Close Button Sass mixins with native JavaScript for consent and dismissal. Google Analytics loads only after Allow. Allow and Decline persist in local storage. Privacy details opens in a new tab. Close dismisses the bar for this page only. Use Analytics settings in the footer to change the choice. Dismissing the reopened bar returns focus without scrolling back to the footer. Check the home, About and 404 pages on both sides of the 640 px navigation breakpoint.
 
 - Compare screenshots after fonts load. Check the portrait at 1× and 2× and confirm that all five footer icons appear.
 - Use Tab and Enter to skip to the main content. Test the mobile menu with Enter and Space. Tab into the open menu and press Escape to confirm it closes and focus returns to the Menu button. Resize the window across the breakpoint. With JavaScript disabled or the script request blocked, the navigation should remain visible.
@@ -74,7 +74,7 @@ Inspect `_site/` and keep it out of Git. Analytics loads only in production buil
 
 - Local previews and GitHub Actions use standalone [Jekyll 4.4](https://jekyllrb.com/docs/continuous-integration/github-actions/) through Bundler. GitHub Pages serves the generated site. Commit `Gemfile.lock` and `package-lock.json` when their dependencies change.
 - `_scripts/styles.mjs` uses Dart Sass and PostCSS with Autoprefixer. CSS targets follow Browserslist defaults excluding Internet Explorer in `package.json`. The JavaScript target is ES2020 in `_scripts/build.mjs`. `scss/_settings.scss` configures Foundation with `@forward` and `scss/app.scss` loads it with `@use`. Only dependency warnings are silenced. The site includes its screen typography mixins and supplies its own print rules.
-- `_scripts/build.mjs` uses esbuild to minify [the native navigation script](_scripts/app.js) into the hashed JavaScript file. The [scripts include](_includes/scripts.html) loads this file from the site. Foundation declares jQuery, Motion UI and What Input as peer dependencies, so npm may install them. The browser loads none of these JavaScript libraries.
+- `_scripts/build.mjs` uses esbuild to minify [the native navigation and analytics consent script](_scripts/app.js) into the hashed JavaScript file. The [scripts include](_includes/scripts.html) loads this file from the site. Foundation declares jQuery, Motion UI and What Input as peer dependencies, so npm may install them. The browser loads none of these JavaScript libraries.
 - [Dependabot](.github/dependabot.yml) checks npm, Bundler and GitHub Actions weekly. It groups minor and patch updates per ecosystem and leaves major upgrades separate.
 
 [Validate HTML](https://validator.w3.org/nu/?doc=https%3A%2F%2Fhlilje.com%2F) · [Check links](https://validator.w3.org/checklink?uri=https%3A%2F%2Fhlilje.com%2F&hide_type=all&depth=&check=Check)

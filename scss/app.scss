@@ -142,6 +142,7 @@ button:focus-visible {
     margin: 15mm;
   }
 
+  #analytics,
   .skip-link,
   header,
   aside,
@@ -187,5 +188,75 @@ button:focus-visible {
   a[href^='https://']::after {
     content: ' (' attr(href) ')';
     font-size: 0.9em;
+  }
+}
+
+@media screen {
+  html {
+    scroll-padding-bottom: var(--analytics-height, 0px);
+  }
+
+  body {
+    padding-bottom: var(--analytics-height, 0px);
+  }
+}
+
+#analytics {
+  @include callout($body-background);
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.375rem 2rem;
+  border: 0;
+  border-top: 1px solid $light-gray;
+  font-size: rem-calc(14);
+  color: #505961;
+
+  .grid-x {
+    gap: 0.25rem 1rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      color: $body-font-color;
+    }
+  }
+
+  .button {
+    @include button($background: #edf1f4, $background-hover: #dce4ea, $color: #354653);
+    margin: 0 0.125rem;
+    padding: 0.55rem 1rem;
+    font-size: inherit;
+    border-radius: 2rem;
+  }
+
+  .close-button {
+    @include close-button;
+    @include close-button-size(small);
+    color: $primary-color;
+
+    &:hover {
+      color: $body-font-color;
+    }
+  }
+}
+
+#analytics-settings {
+  @include button($style: clear);
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.875rem;
+  font-size: rem-calc(13);
+  border-radius: 2rem;
+
+  &:hover,
+  &:focus-visible {
+    background: #edf1f4;
   }
 }

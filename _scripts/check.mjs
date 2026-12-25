@@ -44,11 +44,16 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   const errors = [];
+  let tags = 0;
   let blockScript = false;
   page.on('pageerror', error => errors.push(error.message));
   // Serve the local build without contacting analytics or external sites.
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
+    if (url.hostname === 'www.googletagmanager.com') {
+      tags++;
+      return route.fulfill({ contentType: 'application/javascript', body: '' });
+    }
     if (url.origin !== origin || (blockScript && url.pathname.endsWith('.js'))) {
       return route.abort();
     }
@@ -139,6 +144,14 @@ try {
       assert.equal(await menu.isVisible(), !mobile);
       assert.equal(await button.isVisible(), mobile);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), context);
+      const banner = page.locator('#analytics');
+      await page.waitForFunction(() => parseFloat(getComputedStyle(document.body).paddingBottom) === document.getElementById('analytics').offsetHeight, null, { timeout: 2000 });
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      const bounds = await banner.boundingBox();
+      assert.equal(bounds.y + bounds.height, 800, context);
+      const footer = await page.locator('footer').boundingBox();
+      assert.ok(footer.y + footer.height <= bounds.y + 1, context);
+      await page.evaluate(() => window.scrollTo(0, 0));
       await checkAccessibility(page, context);
       if (mobile) {
         const bounds = await button.boundingBox();
@@ -161,7 +174,7 @@ try {
       }
     }
     await page.emulateMedia({ media: 'print' });
-    assert.equal(await page.locator('header:visible, footer:visible, aside:visible').count(), 0);
+    assert.equal(await page.locator('header:visible, #analytics:visible, footer:visible, aside:visible').count(), 0);
     assert.ok(await page.locator('main').evaluate(main => main.offsetWidth === main.parentElement.clientWidth));
     await page.emulateMedia({ media: 'screen' });
     console.log('Checked', path);
@@ -172,6 +185,42 @@ try {
   assert.equal(missing.status(), 404);
   assert.equal(await page.locator('main h1').innerText(), '404');
   assert.ok(await menu.isVisible());
+
+  const consent = page.locator('#analytics');
+  const settings = page.locator('#analytics-settings');
+  await page.setViewportSize({ width: 375, height: 550 });
+  await page.goto(origin + '/about');
+  await settings.click();
+  await page.evaluate(() => window.scrollTo(0, 120));
+  await consent.locator('[value="close"]').click();
+  assert.equal(await page.evaluate(() => window.scrollY), 120);
+  assert.ok(await settings.evaluate(el => el === document.activeElement));
+  await page.reload();
+  const restingColor = await settings.evaluate(el => getComputedStyle(el).color);
+  await settings.hover();
+  await page.waitForFunction(color => getComputedStyle(document.getElementById("analytics-settings")).color !== color, restingColor, { timeout: 2000 });
+  assert.equal(tags, 0);
+  await consent.locator('[value="close"]').click();
+  assert.ok(await consent.isHidden());
+  await page.reload();
+  await consent.locator('[value="decline"]').click();
+  await page.reload();
+  assert.ok(await consent.isHidden());
+  assert.equal(tags, 0);
+  await settings.click();
+  await Promise.all([
+    page.waitForResponse(response => response.url().startsWith('https://www.googletagmanager.com/')),
+    consent.locator('[value="allow"]').click()
+  ]);
+  assert.equal(tags, 1);
+  await page.reload();
+  assert.equal(tags, 2);
+  assert.ok(await consent.isHidden());
+  await page.evaluate(() => { document.cookie = '_ga=test; Path=/'; });
+  await settings.click();
+  await Promise.all([page.waitForEvent('load'), consent.locator('[value="decline"]').click()]);
+  assert.equal(tags, 2);
+  assert.ok(!await page.evaluate(() => document.cookie.includes('_ga=')));
 
   blockScript = true;
   await page.setViewportSize({ width: 375, height: 800 });

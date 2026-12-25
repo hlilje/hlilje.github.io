@@ -7,7 +7,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 - Edit `index.html`, `about.md`, and `404.md` directly. Keep the Markdown permalinks so Jekyll emits `about.html` and `404.html`. Update `last_modified_at` when revising the biography.
 - Edit `_layouts/` and `_includes/` for shared templates and `_data/` for portfolio items and links.
 - Edit `scss/app.scss` and `scss/_settings.scss` for styles. The build compiles them through `_scripts/styles.mjs`. Keep only site overrides in the settings file and check print preview after layout changes.
-- Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` minifies the native navigation script with esbuild. Keep navigation links usable if the script fails to load. Manage dependency versions through npm.
+- Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` minifies the native navigation and analytics consent script with esbuild. Keep Google Analytics blocked until explicit opt-in. Keep navigation links usable if the script fails to load. Manage dependency versions through npm.
 - The build fingerprints CSS and JavaScript independently. Use `site.data.assets.css` and `site.data.assets.js` in templates. Keep the hashed files and generated `_data/assets.json` out of Git.
 - Keep local WOFF2 fonts and their licenses in `fonts/`. The footer uses `images/social.svg` symbols keyed by `_data/links.yml`. Preserve attribution when replacing artwork. See README.md for asset sources.
 - Maintain sharing metadata in `_includes/head.html`. Check the generated sitemap and robots file when adding pages or changing URLs.
