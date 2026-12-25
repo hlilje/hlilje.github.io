@@ -1,17 +1,14 @@
 # Jekyll
 exclude:
-    - LICENSE
-    - README.md
-    - etc
-    - css/app.css
-    - js/app.min.js
     - AGENTS.md
     - Gemfile
     - Gemfile.lock
+    - LICENSE
     - node_modules
-    - package.json
-    - scss
     - package-lock.json
+    - package.json
+    - README.md
+    - scss
     - vendor
 timezone: Europe/Stockholm
 
