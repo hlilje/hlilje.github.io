@@ -10,7 +10,7 @@ The shared head in `_includes/head.html` builds canonical URLs, Open Graph previ
 
 ## Local assets
 
-- The Latin 400 WOFF2 files in `fonts/` come from [Google Fonts](https://fonts.google.com/) (Roboto v51, Source Sans Pro v24 and Montserrat v31). The font faces are declared in `scss/app.scss`. Keep each family’s license with its font.
+- The Latin 400 WOFF2 files in `fonts/` come from [Google Fonts](https://fonts.google.com/) (Roboto v51, Source Sans Pro v24 and Montserrat v31). Keep the preloads in `_includes/head.html` in sync with the font faces in `scss/app.scss`. With `font-display: optional`, slow loads keep the fallback font for that page view to avoid a visible swap. Keep each family’s license with its font.
 - `images/social.svg` contains the five brand icons from [Font Awesome Free 7.3.1](https://fontawesome.com/license/free). Keep the symbol IDs in sync with the link keys in `_data/links.yml` and preserve the attribution when updating icons.
 - The About portrait uses 300 × 300 and 600 × 600 progressive JPEGs. Both were optimized losslessly. Lossless AVIF and WebP were larger for these photos. Compare decoded pixels and file sizes before switching formats. The larger portrait also appears in sharing metadata.
 - `images/logo.svg` is both the footer mark and the SVG favicon. Keep `favicon.ico` for fallback. The 180 × 180 `apple-touch-icon.png` uses the same logo at 144 × 144 on white with 18 px padding.
