@@ -6,6 +6,7 @@
     <header>
       {% include topbar.html %}
     </header>
+    {% include scripts.html %}
     {{ content }}
     {% include footer.html %}
     {% if jekyll.environment == "production" and site.analytics %}

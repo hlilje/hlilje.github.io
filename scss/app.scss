@@ -71,16 +71,17 @@ button:focus-visible {
   padding-top: rem-calc(30);
   text-align: center;
 
-  svg {
+  a svg {
     width: 1.25em;
     height: 1em;
     fill: currentColor;
     vertical-align: top;
   }
 
-  img {
+  .footer-logo {
     width: $logo-size;
     height: $logo-size;
+    vertical-align: middle;
   }
 }
 
@@ -193,6 +194,7 @@ button:focus-visible {
 
 @media screen {
   html {
+    scrollbar-gutter: stable;
     scroll-padding-bottom: var(--analytics-height, 0px);
   }
 

@@ -121,7 +121,8 @@ try {
       assert.ok((await stat(localFile(url.pathname))).size, link);
       if (link.startsWith('#')) assert.equal(await page.locator(link).count(), 1);
     }
-    assert.equal(await page.locator('footer use').count(), 5);
+    assert.ok(await page.locator('footer .footer-logo path').evaluate(path => path.getBBox().width > 0));
+    assert.equal(await page.locator('footer use[href^="#"]').count(), 5);
     assert.ok(await page.locator('footer use').evaluateAll(icons => icons.every(i => i.getBBox().width > 0)));
 
     await page.addScriptTag({ content: axe.source });

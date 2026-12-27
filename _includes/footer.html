@@ -1,12 +1,13 @@
 <footer class="footer-bottom">
-  <img src="/images/logo.svg" alt="" width="20" height="20">
+  {% include social.svg %}
+  {% include logo.svg %}
   <ul class="menu align-center">
     {% assign networks = "x,facebook,linkedin,reddit,instagram" | split: "," %}
     {% for network in networks %}
       {% assign link = site.data.links[network] %}
       <li>
         <a href="{{ link.url | xml_escape }}" aria-label="{{ link.name | escape }}">
-          <svg aria-hidden="true" focusable="false"><use href="/images/social.svg#{{ network }}"></use></svg>
+          <svg aria-hidden="true" focusable="false"><use href="#{{ network }}"></use></svg>
         </a>
       </li>
     {% endfor %}

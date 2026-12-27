@@ -11,10 +11,10 @@ The shared head in `_includes/head.html` builds canonical URLs, Open Graph previ
 ## Local assets
 
 - The Latin 400 WOFF2 files in `fonts/` come from [Google Fonts](https://fonts.google.com/) (Roboto v51, Source Sans Pro v24 and Montserrat v31). Keep the preloads in `_includes/head.html` in sync with the font faces in `scss/app.scss`. With `font-display: optional`, slow loads keep the fallback font for that page view to avoid a visible swap. Keep each family’s license with its font.
-- `images/social.svg` contains the five brand icons from [Font Awesome Free 7.3.1](https://fontawesome.com/license/free). Keep the symbol IDs in sync with the link keys in `_data/links.yml` and preserve the attribution when updating icons.
+- `_includes/social.svg` contains the five brand icons from [Font Awesome Free 7.3.1](https://fontawesome.com/license/free). The footer embeds the symbols in the HTML so they render without a separate request on cold loads. Keep the symbol IDs in sync with the link keys in `_data/links.yml` and preserve the attribution when updating icons.
 - The About portrait uses 300 × 300 and 600 × 600 progressive JPEGs. Both were optimized losslessly. Lossless AVIF and WebP were larger for these photos. Compare decoded pixels and file sizes before switching formats. The larger portrait also appears in sharing metadata.
-- `images/logo.svg` is both the footer mark and the SVG favicon. Keep `favicon.ico` for fallback. The 180 × 180 `apple-touch-icon.png` uses the same logo at 144 × 144 on white with 18 px padding.
-- The navigation links are visible by default. A deferred native script enables the menu button below Foundation’s default medium breakpoint (40em). Keep the media query in `_scripts/app.js` in sync if you override that breakpoint.
+- The footer embeds `_includes/logo.svg` directly. Jekyll uses the same artwork to generate the SVG favicon at `/images/logo.svg`. Keep `favicon.ico` for fallback. The 180 × 180 `apple-touch-icon.png` uses the same logo at 144 × 144 on white with 18 px padding.
+- The navigation links are visible by default. The head preloads the script, which runs immediately after the header to collapse the menu below 40em before the content renders. Analytics setup waits for DOMContentLoaded. Keep the media query in `_scripts/app.js` in sync if you override that breakpoint.
 
 ## Local setup
 
@@ -58,7 +58,7 @@ Set `SITE_DIR` to test an alternative production build directory. When adding a 
 
 Inspect `_site/` and keep it out of Git. Only production builds show the opt-in bar, fixed to the bottom of the viewport with space below the footer. It uses Foundation’s Callout, Button and Close Button Sass mixins with native JavaScript for consent and dismissal. Google Analytics loads only after Allow. The site tag disables Google Signals and advertising personalisation. Allow and Decline persist in local storage. Privacy details opens in a new tab. Close dismisses the bar for this page only. Use Analytics settings in the footer to change the choice. Dismissing the reopened bar returns focus without scrolling back to the footer. Check the home, About and 404 pages on both sides of the 640 px navigation breakpoint.
 
-- Compare screenshots after fonts load. Check the portrait at 1× and 2× and confirm that all five footer icons appear.
+- Compare screenshots after fonts load. Check the portrait at 1× and 2× and confirm that all five footer icons appear. Throttle the network and check that the icons stay in place as the menu and analytics controls initialise.
 - Use Tab and Enter to skip to the main content. Test the mobile menu with Enter and Space. Tab into the open menu and press Escape to confirm it closes and focus returns to the Menu button. Resize the window across the breakpoint. With JavaScript disabled or the script request blocked, the navigation should remain visible.
 - Check keyboard focus, a narrow viewport at high zoom and the increased contrast preference.
 - Check print preview for full-width text, readable link URLs and sensible page breaks. The navigation, sidebar and footer are hidden in print.

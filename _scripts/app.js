@@ -24,8 +24,10 @@ bar.closest('header').addEventListener('keydown', event => {
 desktop.addEventListener('change', syncLayout);
 syncLayout();
 
-const promptBar = document.getElementById('analytics');
-if (promptBar) setupAnalytics(promptBar);
+document.addEventListener('DOMContentLoaded', () => {
+  const promptBar = document.getElementById('analytics');
+  if (promptBar) setupAnalytics(promptBar);
+});
 
 function setupAnalytics(promptBar) {
   const id = promptBar.dataset.id;
