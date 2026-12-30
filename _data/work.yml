@@ -1,0 +1,78 @@
+- employer: Embark Studios
+  url: https://www.embark-studios.com/
+  role: Game Programmer
+  dates: August 2021–Present
+  projects:
+    - title: "THE FINALS · Core Gameplay Team"
+      description: >-
+        After about two years in UI and retention, I moved to the core gameplay team where I'm currently residing.
+        My focus nowadays primarily lies on game modes and other auxiliary gameplay systems, but I occasionally
+        work with moment-to-moment gameplay features as well. Some examples include building new limited-time
+        game modes and events, implementing AI behaviours, extending the in-game HUD, scripting the tutorial,
+        improving player movement or building new tooling for designers.
+    - title: "THE FINALS · UI and Retention Team"
+      description: >-
+        I joined the newly created UI and retention team focusing on frontend and progression systems,
+        working closely with the backend team(s) to build features. I also did an eight-month stint as interim
+        tech lead for my team around the time of shipping the game, where console certification became a big concern.
+    - title: "Shared Tech Team"
+      description: >-
+        Before moving over to [THE FINALS](https://www.reachthefinals.com/) full-time, I spent a few
+        months in the shared tech team where I was mainly supporting the game.
+    - title: "ARC Raiders · Meta Team"
+      description: >-
+        My first year at Embark was spent on the video game [ARC Raiders](https://arcraiders.com/) in the team
+        responsible for frontend and meta features, with an emphasis on frontend UI.
+
+- employer: Paradox Development Studio
+  url: https://www.paradoxinteractive.com/
+  role: Gameplay and Engine Programmer
+  dates: August 2016–August 2021
+  projects:
+    - title: "Tech (Engine) Team"
+      description: >-
+        For my final two-ish years at PDS I worked as a programmer on the Tech (Engine) Team, where I was
+        developing the tech shared by all their future and recently released titles. While I was especially
+        focused on graphics programming and macOS, I worked with all kinds of systems depending on the needs
+        of the game teams. I also engaged myself in other non-programming activities such as programmer
+        mentoring, recruitment and standardisation.
+    - title: "Imperator: Rome"
+      description: >-
+        I spent close to a year working on the grand strategy game [Imperator:
+        Rome](https://www.paradoxinteractive.com/games/imperator-rome/about), first with pre-launch and then
+        with post-launch support. I spent a significant amount of time on the multiplayer aspect of the
+        game, while also contributing with gameplay features and bespoke systems. During my time on
+        Imperator: Rome I also took part in a strike team for improving multiplayer stability across all new
+        PDS titles while adding new multiplayer features.
+    - title: "Secret Project"
+      description: >-
+        I was tasked with starting up a secret project at PDS, which I worked on for a few
+        months.
+    - title: "Stellaris"
+      description: >-
+        My first couple of years at PDS were spent on the grand strategy/4X video game
+        [Stellaris](https://www.paradoxinteractive.com/games/stellaris/about) which included every expansion
+        up until (including) Apocalypse. I mainly did gameplay programming, but was in particular
+        responsible for multiplayer stability. I also contributed in other areas such as graphics, UI and
+        scripting.
+
+- employer: 5 Monkeys
+  url: https://www.5monkeys.se/
+  dates: Summer 2015
+  highlights:
+    - >-
+      Developed website features for a major chain of building suppliers at 5 Monkeys.
+
+- employer: Fortum
+  url: https://www.fortum.com/
+  dates: Summer 2014
+  highlights:
+    - >-
+      Created an Excel tool to aid with the analysis of the energy market at Fortum.
+
+- employer: Ericsson
+  url: https://www.ericsson.com/
+  dates: Summer 2013
+  highlights:
+    - >-
+      Revitalised an internal website for product substitution at Ericsson.

@@ -5,6 +5,7 @@
 ## Editing pages
 
 Edit `index.html`, `about.md` and `404.md` directly. The frontpage and page layouts share `_layouts/default.html`. Set `last_modified_at` in `about.md` when you revise the biography. The sidebar, footer and biography use named links from `_data/links.yml`.
+Keep the About timeline in `_data/work.yml`, newest first. Each entry has an employer, URL, dates, optional role and either Markdown `highlights` or `projects` listed newest first with a `title` and Markdown `description`. Dates sit below job titles on screens narrower than 640 px. Project headings appear on all screens, with an inner timeline from 640 px. Jekyll renders the list without JavaScript.
 
 The shared head in `_includes/head.html` builds canonical URLs, Open Graph previews and the home page’s Schema.org Person data from front matter, `_config.yml` and `_data/links.yml`. X previews use Open Graph metadata. Keep descriptions current when adding pages. The 404 page has a noindex directive and is excluded from `sitemap.xml`. Jekyll generates the sitemap and its link in `robots.txt` using the configured site URL.
 
