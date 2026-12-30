@@ -3,7 +3,7 @@ layout: page
 permalink: /about
 description: "Information about me and this website"
 title: About
-last_modified_at: "2026-12-20"
+last_modified_at: "2026-12-30"
 ---
 
 # {{ page.title }}
@@ -23,12 +23,23 @@ in Stockholm, Sweden, with a Master's degree in Computer Science and Engineering
 ## Work
 {:.h3}
 
-I am since August 2021 working as a Game Programmer over at Embark Studios, initially on the video
-game [ARC Raiders](https://arcraiders.com/) but now on [THE FINALS](https://www.reachthefinals.com/) after doing
-a stint in the shared tech team. I've been mainly focusing on UI and retention features but am now working with
-game modes and auxiliary systems.
+I am since August 2021 working as a Game Programmer over at Embark Studios.
 
-Previously I worked as a gameplay/engine programmer at Paradox Development Studio from 2016 to 2021, where the
+My first year was spent on the video game [ARC Raiders](https://arcraiders.com/) in the team responsible
+for frontend and meta features, with an emphasis on frontend UI.
+
+I then spent a few months in the shared tech team where I was mainly supporting the video game [THE FINALS](https://www.reachthefinals.com/)
+which I moved to full-time shortly after. There I joined the newly created UI and retention team focusing on
+frontend and progression systems, working closely with the backend team(s) to build features. I also did a stint
+as interim tech lead for my team around the time of shipping the game, where console certification became a big
+concern. After about two years I moved to the core gameplay team where I'm currently residing.
+
+My focus nowadays primarily lies on game modes and other auxiliary gameplay systems, but I occasionally work
+with moment-to-moment gameplay features as well. Some examples include building new limited-time game modes and events,
+implementing AI behaviours, extending the in-game HUD, scripting the tutorial, improving player movement or building
+new tooling for designers.
+
+Prior to Embark I worked as a gameplay/engine programmer at Paradox Development Studio from 2016 to 2021, where the
 first couple of years were spent on the grand strategy/4X video game [Stellaris](https://www.paradoxinteractive.com/games/stellaris/about)
 which included every expansion up until (including) Apocalypse. I mainly did gameplay programming, but was in
 particular responsible for multiplayer stability. I also contributed in other areas such as graphics, UI and
@@ -44,7 +55,7 @@ contributing with gameplay features and bespoke systems.
 During my time on Imperator: Rome I also took part in a strike team for improving multiplayer
 stability across all new PDS titles while adding new multiplayer features.
 
-For my final ~2 years I worked as a programmer on the Tech (Engine) Team at PDS, where I was
+For my final two-ish years I worked as a programmer on the Tech (Engine) Team at PDS, where I was
 developing the tech shared by all their future and recently released titles. While I was especially
 focused on graphics programming and macOS, I worked with all kinds of systems depending on the needs
 of the game teams. I also engaged myself in other non-programming activities such as programmer mentoring,
@@ -62,7 +73,6 @@ For a full list of work and work-related projects, check out my
 ## Contact
 {:.h3}
 
-Do feel free to reach out, for instance on [X]({{ site.data.links.x.url }})
-or [LinkedIn]({{ site.data.links.linkedin.url }}).
+You can contact me on [X]({{ site.data.links.x.url }}) or [LinkedIn]({{ site.data.links.linkedin.url }}).
 
 <small>[Last updated <time datetime="{{ page.last_modified_at }}">{{ page.last_modified_at }}</time>]({{ site.data.links.github.url | xml_escape }}/hlilje.github.io)</small>
