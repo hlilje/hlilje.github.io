@@ -25,9 +25,6 @@ goodreads:
 instagram:
   name: Instagram
   url: https://www.instagram.com/hlilje/
-kattis:
-  name: Kattis
-  url: https://kth.kattis.com/users/hlilje
 lastfm:
   name: Last.fm
   url: https://www.last.fm/user/hlilje
@@ -40,9 +37,6 @@ linkedin:
 reddit:
   name: reddit
   url: https://www.reddit.com/user/Superkargoeren/
-runkeeper:
-  name: Runkeeper
-  url: https://runkeeper.com/user/hlilje
 songkick:
   name: Songkick
   url: https://www.songkick.com/users/hlilje
@@ -55,6 +49,9 @@ spotify:
 steam:
   name: Steam
   url: https://steamcommunity.com/id/hlilje
+strava:
+  name: Strava
+  url: https://www.strava.com/athletes/khlilje
 tumblr:
   name: Tumblr
   url: https://hlilje.tumblr.com/
