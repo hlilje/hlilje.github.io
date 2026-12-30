@@ -10,8 +10,7 @@ last_modified_at: "2026-12-30"
 {:.h2}
 
 <figure class="profile-picture">
-  <img src="/images/profile-picture.jpg"
-       srcset="/images/profile-picture.jpg 1x, /images/profile-picture@2x.jpg 2x"
+  <img src="/images/profile-picture.webp"
        width="300" height="300" alt="Hampus Liljekvist" class="profile-picture">
 </figure>
 
