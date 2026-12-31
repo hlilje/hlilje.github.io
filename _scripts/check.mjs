@@ -104,6 +104,7 @@ try {
       const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       assert.equal(person['@type'], 'Person');
       assert.ok(person.name);
+      assert.equal(person.alternateName, 'hlilje');
       assert.equal(new URL(person.url).href, production + '/');
     }
 

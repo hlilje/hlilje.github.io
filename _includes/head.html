@@ -25,6 +25,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": {{ site.author | jsonify }},
+      "alternateName": {{ site.alias | jsonify }},
       "url": {{ site.url | jsonify }},
       "image": {{ '/images/profile-picture.webp' | absolute_url | jsonify }},
       "sameAs": [
