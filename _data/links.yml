@@ -22,6 +22,9 @@ github:
 goodreads:
   name: Goodreads
   url: https://www.goodreads.com/hlilje
+hevy:
+  name: Hevy
+  url: https://hevy.com/user/hlilje
 instagram:
   name: Instagram
   url: https://www.instagram.com/hlilje/
