@@ -59,6 +59,18 @@ button:focus-visible {
   color: #626262;
 }
 
+.title-bar > a {
+  margin-right: auto;
+  padding-block: 0.75rem;
+  font-family: $title-font-family;
+  color: inherit;
+}
+
+// Keep the original home link available when JavaScript is unavailable.
+.title-bar:not([hidden]) + .top-bar .menu-text {
+  display: none;
+}
+
 .menu-toggle {
   display: inline-flex;
   align-items: center;

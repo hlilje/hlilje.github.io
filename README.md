@@ -18,7 +18,7 @@ The shared head in `_includes/head.html` builds canonical URLs, Open Graph previ
 - `_includes/social.svg` contains the five brand icons from [Font Awesome Free 7.3.1](https://fontawesome.com/license/free). The footer embeds the symbols in the HTML so they render without a separate request on cold loads. Keep the symbol IDs in sync with the link keys in `_data/links.yml` and preserve the attribution when updating icons.
 - The About page displays one 1024 × 1024 WebP portrait at 300 × 300 CSS pixels for sharp rendering through 3× pixel density. Sharing metadata uses the same file.
 - The footer embeds `_includes/logo.svg` directly. Jekyll uses the same artwork to generate the SVG favicon at `/images/logo.svg`. Keep `favicon.ico` for fallback. The 180 × 180 `apple-touch-icon.png` uses the same logo at 144 × 144 on white with 18 px padding.
-- The navigation links are visible by default. The head preloads the script, which runs immediately after the header to collapse the menu below 40em before the content renders. Analytics setup waits for DOMContentLoaded. Keep the media query in `_scripts/app.js` in sync if you override that breakpoint.
+- The navigation links are visible by default. The head preloads the script, which runs immediately after the header to collapse the menu below 40em before the content renders. The home link, browser titles and Open Graph site name use the full name from `author` in `_config.yml`. On mobile the home link sits beside Menu. Analytics setup waits for DOMContentLoaded. Keep the media query in `_scripts/app.js` in sync if you override that breakpoint.
 
 ## Local setup
 

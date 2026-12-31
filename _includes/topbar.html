@@ -1,4 +1,5 @@
 <div class="title-bar" hidden>
+  <a class="title-bar-title" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.author | escape }}</a>
   <button class="menu-toggle" type="button" aria-controls="responsive-menu" aria-expanded="false">
     <span class="menu-icon" aria-hidden="true"></span>
     <span class="title-bar-title">Menu</span>
@@ -8,7 +9,7 @@
 <nav class="top-bar" id="responsive-menu" aria-label="Main">
   <ul class="vertical medium-horizontal menu">
     <li class="menu-text">
-      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}><strong>{{ site.title | escape }}</strong></a>
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}><strong>{{ site.author | escape }}</strong></a>
     </li>
     <li><a href="/about"{% if page.url == "/about" %} aria-current="page"{% endif %}>About</a></li>
     <li><a href="{{ site.data.links.github.url | xml_escape }}">Code</a></li>

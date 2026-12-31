@@ -145,6 +145,8 @@ try {
       assert.equal(await menu.isVisible(), !mobile);
       assert.equal(await button.isVisible(), mobile);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), context);
+      const home = page.locator('header a[href="/"]:visible');
+      assert.equal(await home.innerText(), 'Hampus Liljekvist', context);
       const banner = page.locator('#analytics');
       await page.waitForFunction(() => parseFloat(getComputedStyle(document.body).paddingBottom) === document.getElementById('analytics').offsetHeight, null, { timeout: 2000 });
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -162,6 +164,7 @@ try {
         await button.locator('.title-bar-title').click();
         assert.ok(await menu.isVisible());
         assert.equal(await button.getAttribute('aria-expanded'), 'true');
+        assert.equal(await page.locator('header a[href="/"]:visible').count(), 1, context);
         await checkAccessibility(page, context + ' with menu open');
         await page.keyboard.press('Tab');
         assert.equal(await menu.locator('a:focus').count(), 1);

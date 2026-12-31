@@ -7,12 +7,12 @@
   {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
   <meta name="author" content="{{ site.author | escape }}">
 
-  <title>{{ site.title | escape }} | {{ page.title | escape }}</title>
+  <title>{{ site.author | escape }}{% unless page.url == "/" %} | {{ page.title | escape }}{% endunless %}</title>
 
   {% if page.url == "/404" %}
   <meta name="robots" content="noindex">
   {% else %}
-  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:site_name" content="{{ site.author | escape }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
