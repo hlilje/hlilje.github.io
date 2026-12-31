@@ -12,7 +12,7 @@
       </li>
     {% endfor %}
   </ul>
-  {% if jekyll.environment == "production" and site.analytics %}
-    <button type="button" id="analytics-settings" aria-controls="analytics" hidden>Analytics settings</button>
+  {% if site.analytics %}
+    <button type="button" class="button small clear" id="analytics-settings" aria-controls="analytics" hidden>Analytics settings</button>
   {% endif %}
 </footer>

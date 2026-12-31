@@ -155,6 +155,8 @@ try {
       await page.evaluate(() => window.scrollTo(0, 0));
       await checkAccessibility(page, context);
       if (mobile) {
+        const close = await banner.locator('.close-button').boundingBox();
+        assert.ok(close.width >= 44 && close.height >= 44, context);
         const bounds = await button.boundingBox();
         assert.ok(bounds.width >= 44 && bounds.height >= 44);
         await button.locator('.title-bar-title').click();

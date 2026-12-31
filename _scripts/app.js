@@ -41,6 +41,7 @@ function setupAnalytics(promptBar) {
   }
 
   function enable() {
+    if (!id) return;
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     gtag('consent', 'default', {
@@ -89,7 +90,7 @@ function setupAnalytics(promptBar) {
     const wasEnabled = choice === 'allow';
     choice = next;
     if (choice === 'allow') enable();
-    else if (wasEnabled) {
+    else if (wasEnabled && id) {
       window['ga-disable-' + id] = true;
       for (const cookie of document.cookie.split('; ')) {
         const name = cookie.split('=')[0];
