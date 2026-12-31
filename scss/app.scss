@@ -85,15 +85,24 @@ button:focus-visible {
   }
 }
 
-.portfolio {
-  padding-block: rem-calc(10);
+@media screen {
+  @include foundation-card;
 
-  a {
-    display: block;
-    padding: rem-calc(10) 0;
-    font-family: $title-font-family;
-    text-align: center;
+  .portfolio .card {
+    p {
+      color: $card-font-color;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $primary-color;
+    }
   }
+}
+
+.portfolio h2 {
+  font: $global-font-size/$header-lineheight $title-font-family;
+  color: $primary-color;
 }
 
 .work-timeline {
