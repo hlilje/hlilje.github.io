@@ -6,6 +6,7 @@ This is the source for [hlilje.com](https://hlilje.com), a personal site hosted 
 
 - Edit `index.html`, `about.md`, and `404.md` directly. Keep the Markdown permalinks so Jekyll emits `about.html` and `404.html`. Update `last_modified_at` when revising the biography.
 - Edit `_layouts/` and `_includes/` for shared templates and `_data/` for portfolio items, work history (`_data/work.yml`) and links.
+- Prefer built-in ZURB Foundation classes for layout and styling. When the defaults need adjusting, use Foundation settings in `scss/_settings.scss` where practical. Add custom styles in `scss/app.scss` only for needs the classes and settings cannot reasonably cover.
 - Edit `scss/app.scss` and `scss/_settings.scss` for styles. The build compiles them through `_scripts/styles.mjs`. Keep only site overrides in the settings file and check print preview after layout changes.
 - Edit `_scripts/app.js` for JavaScript. The build in `_scripts/build.mjs` minifies the native navigation and analytics consent script with esbuild. Show the consent controls in development. Load Google Analytics only in production after explicit opt-in. Keep navigation links usable if the script fails to load. Manage dependency versions through npm.
 - The build fingerprints CSS and JavaScript independently. Use `site.data.assets.css` and `site.data.assets.js` in templates. Keep the hashed files and generated `_data/assets.json` out of Git.
